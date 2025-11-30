@@ -1,0 +1,780 @@
+Airline Reservation System
+
+
+mysql> CREATE DATABASE airline_reservation;
+Query OK, 1 row affected (0.04 sec)
+
+mysql> USE airline_reservation;
+Database changed
+mysql> CREATE TABLE Aircraft (
+    ->   aircraft_id INT AUTO_INCREMENT PRIMARY KEY,
+    ->   model VARCHAR(50),
+    ->   manufacturer VARCHAR(50),
+    ->   registration_number VARCHAR(20) UNIQUE,
+    ->   total_seats INT
+    -> );
+Query OK, 0 rows affected (0.20 sec)
+
+mysql>
+mysql> INSERT INTO Aircraft (model, manufacturer, registration_number, total_seats) VALUES
+    -> ('A320','Airbus','AI-3201',180),('A321','Airbus','AI-3211',200),
+    -> ('B737','Boeing','BG-7371',160),('B747','Boeing','BG-7471',366),
+    -> ('A380','Airbus','AI-3801',500),('B777','Boeing','BG-7771',396),
+    -> ('A319','Airbus','AI-3191',150),('E190','Embraer','EM-1901',120),
+    -> ('A350','Airbus','AI-3501',440),('B767','Boeing','BG-7671',250),
+    -> ('B787','Boeing','BG-7871',300),('A340','Airbus','AI-3401',370),
+    -> ('B757','Boeing','BG-7571',220),('A330','Airbus','AI-3301',290),
+    -> ('CRJ900','Bombardier','CR-9001',100),('E195','Embraer','EM-1951',130),
+    -> ('ATR72','ATR','AT-7201',70),('B727','Boeing','BG-7271',180),
+    -> ('A310','Airbus','AI-3101',280),('B707','Boeing','BG-7071',200);
+Query OK, 20 rows affected (0.02 sec)
+Records: 20  Duplicates: 0  Warnings: 0
+
+mysql> CREATE TABLE Flight (
+    ->   flight_id INT AUTO_INCREMENT PRIMARY KEY,
+    ->   flight_number VARCHAR(10) UNIQUE,
+    ->   origin VARCHAR(50),
+    ->   destination VARCHAR(50),
+    ->   departure_time DATETIME,
+    ->   arrival_time DATETIME,
+    ->   aircraft_id INT,
+    ->   FOREIGN KEY (aircraft_id) REFERENCES Aircraft(aircraft_id)
+    -> );
+Query OK, 0 rows affected (0.08 sec)
+
+mysql>
+mysql> INSERT INTO Flight (flight_number,origin,destination,departure_time,arrival_time,aircraft_id) VALUES
+    -> ('AI101','Delhi','Mumbai','2025-11-01 08:00:00','2025-11-01 10:00:00',1),
+    -> ('AI102','Mumbai','Chennai','2025-11-01 12:00:00','2025-11-01 14:00:00',2),
+    -> ('AI103','Delhi','Goa','2025-11-02 09:00:00','2025-11-02 11:30:00',3),
+    -> ('AI104','Bangalore','Delhi','2025-11-02 13:00:00','2025-11-02 15:15:00',4),
+    -> ('AI105','Hyderabad','Kolkata','2025-11-03 07:30:00','2025-11-03 10:00:00',5),
+    -> ('AI106','Delhi','Pune','2025-11-03 11:00:00','2025-11-03 13:00:00',6),
+    -> ('AI107','Kolkata','Delhi','2025-11-04 06:45:00','2025-11-04 09:15:00',7),
+    -> ('AI108','Goa','Mumbai','2025-11-04 15:00:00','2025-11-04 16:00:00',8),
+    -> ('AI109','Delhi','Bangalore','2025-11-05 09:00:00','2025-11-05 11:30:00',9),
+    -> ('AI110','Chennai','Delhi','2025-11-05 14:00:00','2025-11-05 16:30:00',10),
+    -> ('AI111','Delhi','Jaipur','2025-11-06 08:00:00','2025-11-06 09:00:00',11),
+    -> ('AI112','Pune','Delhi','2025-11-06 10:30:00','2025-11-06 12:30:00',12),
+    -> ('AI113','Delhi','Ahmedabad','2025-11-07 09:45:00','2025-11-07 11:15:00',13),
+    -> ('AI114','Mumbai','Goa','2025-11-07 07:00:00','2025-11-07 08:15:00',14),
+    -> ('AI115','Goa','Delhi','2025-11-08 17:00:00','2025-11-08 19:15:00',15),
+    -> ('AI116','Chennai','Pune','2025-11-09 06:30:00','2025-11-09 08:45:00',16),
+    -> ('AI117','Delhi','Lucknow','2025-11-09 14:00:00','2025-11-09 15:15:00',17),
+    -> ('AI118','Bangalore','Hyderabad','2025-11-10 10:00:00','2025-11-10 11:00:00',18),
+    -> ('AI119','Mumbai','Delhi','2025-11-10 12:00:00','2025-11-10 14:00:00',19),
+    -> ('AI120','Delhi','Kolkata','2025-11-11 09:30:00','2025-11-11 12:00:00',20);
+Query OK, 20 rows affected (0.01 sec)
+Records: 20  Duplicates: 0  Warnings: 0
+
+mysql> CREATE TABLE Passenger (
+    ->   passenger_id INT AUTO_INCREMENT PRIMARY KEY,
+    ->   first_name VARCHAR(50),
+    ->   last_name VARCHAR(50),
+    ->   contact_number VARCHAR(15),
+    ->   email VARCHAR(100),
+    ->   seat_preference VARCHAR(20)
+    -> );
+Query OK, 0 rows affected (0.03 sec)
+
+mysql>
+mysql> INSERT INTO Passenger (first_name,last_name,contact_number,email,seat_preference) VALUES
+    -> ('Amit','Sharma','9876543210','amit@gmail.com','Window'),
+    -> ('Priya','Patil','8765432109','priya@gmail.com','Aisle'),
+    -> ('Rohit','Mehta','7654321098','rohit@gmail.com','Middle'),
+    -> ('Neha','Joshi','9988776655','neha@gmail.com','Window'),
+    -> ('Arjun','Kapoor','9876501234','arjun@gmail.com','Aisle'),
+    -> ('Sita','Verma','9123456789','sita@gmail.com','Middle'),
+    -> ('Raj','Singh','9988001122','raj@gmail.com','Window'),
+    -> ('Karan','Gupta','9999999999','karan@gmail.com','Aisle'),
+    -> ('Pooja','Yadav','9876123456','pooja@gmail.com','Aisle'),
+    -> ('Manish','Deshmukh','9123412341','manish@gmail.com','Window'),
+    -> ('Simran','Kaur','9988771122','simran@gmail.com','Window'),
+    -> ('Aditya','Rao','9012345678','aditya@gmail.com','Middle'),
+    -> ('Rina','Pillai','9090909090','rina@gmail.com','Aisle'),
+    -> ('Dev','Patel','9345678123','dev@gmail.com','Window'),
+    -> ('Sneha','Nair','9456123789','sneha@gmail.com','Aisle'),
+    -> ('Mohit','Bansal','9765432109','mohit@gmail.com','Middle'),
+    -> ('Tina','Dixit','9654321789','tina@gmail.com','Window'),
+    -> ('Kabir','Malik','9543217890','kabir@gmail.com','Window'),
+    -> ('Harsh','Chopra','9123459999','harsh@gmail.com','Middle'),
+    -> ('Nisha','Patil','9000012345','nisha@gmail.com','Aisle');
+Query OK, 20 rows affected (0.02 sec)
+Records: 20  Duplicates: 0  Warnings: 0
+
+mysql> CREATE TABLE Payment (
+    ->   payment_id INT AUTO_INCREMENT PRIMARY KEY,
+    ->   amount DECIMAL(10,2),
+    ->   payment_date DATE,
+    ->   payment_method VARCHAR(20),
+    ->   payment_status VARCHAR(20)
+    -> );
+Query OK, 0 rows affected (0.04 sec)
+
+mysql>
+mysql> INSERT INTO Payment (amount,payment_date,payment_method,payment_status) VALUES
+    -> (5500,'2025-10-25','Credit Card','Paid'),
+    -> (6200,'2025-10-26','UPI','Paid'),
+    -> (4800,'2025-10-26','Cash','Pending'),
+    -> (7200,'2025-10-27','Credit Card','Paid'),
+    -> (3600,'2025-10-27','UPI','Paid'),
+    -> (4100,'2025-10-28','Cash','Pending'),
+    -> (6900,'2025-10-29','Credit Card','Paid'),
+    -> (5200,'2025-10-29','Debit Card','Paid'),
+    -> (4900,'2025-10-30','UPI','Paid'),
+    -> (5300,'2025-10-30','Credit Card','Paid'),
+    -> (5700,'2025-10-31','UPI','Paid'),
+    -> (6000,'2025-10-31','Cash','Pending'),
+    -> (4600,'2025-11-01','UPI','Paid'),
+    -> (4800,'2025-11-01','Credit Card','Paid'),
+    -> (5200,'2025-11-02','Debit Card','Paid'),
+    -> (5500,'2025-11-02','UPI','Paid'),
+    -> (6000,'2025-11-03','Cash','Paid'),
+    -> (4900,'2025-11-03','UPI','Paid'),
+    -> (5100,'2025-11-04','Credit Card','Paid'),
+    -> (5300,'2025-11-04','Cash','Pending');
+Query OK, 20 rows affected (0.01 sec)
+Records: 20  Duplicates: 0  Warnings: 0
+
+ysql> CREATE TABLE Booking (
+    ->   booking_id INT AUTO_INCREMENT PRIMARY KEY,
+    ->   passenger_id INT,
+    ->   flight_id INT,
+    ->   booking_date DATE,
+    ->   reservation_status VARCHAR(20),
+    ->   payment_id INT,
+    ->   FOREIGN KEY (passenger_id) REFERENCES Passenger(passenger_id),
+    ->   FOREIGN KEY (flight_id) REFERENCES Flight(flight_id),
+    ->   FOREIGN KEY (payment_id) REFERENCES Payment(payment_id)
+    -> );
+Query OK, 0 rows affected (0.08 sec)
+
+mysql> INSERT INTO Booking (passenger_id,flight_id,booking_date,reservation_status,payment_id) VALUES
+    -> (1,1,'2025-10-25','Confirmed',1),
+    -> (2,2,'2025-10-25','Confirmed',2),
+    -> (3,3,'2025-10-26','Pending',3),
+    -> (4,4,'2025-10-26','Confirmed',4),
+    -> (5,5,'2025-10-27','Confirmed',5),
+    -> (6,6,'2025-10-27','Pending',6),
+    -> (7,7,'2025-10-28','Confirmed',7),
+    -> (8,8,'2025-10-28','Confirmed',8),
+    -> (9,9,'2025-10-29','Pending',9),
+    -> (10,10,'2025-10-29','Confirmed',10),
+    -> (11,11,'2025-10-30','Confirmed',11),
+    -> (12,12,'2025-10-30','Pending',12),
+    -> (13,13,'2025-10-31','Confirmed',13),
+    -> (14,14,'2025-10-31','Confirmed',14),
+    -> (15,15,'2025-11-01','Pending',15),
+    -> (16,16,'2025-11-01','Confirmed',16),
+    -> (17,17,'2025-11-02','Confirmed',17),
+    -> (18,18,'2025-11-02','Confirmed',18),
+    -> (19,19,'2025-11-03','Pending',19),
+    -> (20,20,'2025-11-03','Confirmed',20);
+Query OK, 20 rows affected (0.00 sec)
+Records: 20  Duplicates: 0  Warnings: 0
+
+mysql> CREATE TABLE Fare (
+    ->   fare_id INT AUTO_INCREMENT PRIMARY KEY,
+    ->   flight_id INT,
+    ->   seat_class VARCHAR(20),
+    ->   price DECIMAL(10,2),
+    ->   FOREIGN KEY (flight_id) REFERENCES Flight(flight_id)
+    -> );
+Query OK, 0 rows affected (0.07 sec)
+
+mysql>
+mysql> INSERT INTO Fare (flight_id,seat_class,price) VALUES
+    -> (1,'Economy',5000),(1,'Business',9000),
+    -> (2,'Economy',5200),(2,'Business',9500),
+    -> (3,'Economy',4800),(3,'Business',8800),
+    -> (4,'Economy',5100),(4,'Business',9100),
+    -> (5,'Economy',5600),(5,'Business',9700),
+    -> (6,'Economy',4900),(6,'Business',8900),
+    -> (7,'Economy',5300),(7,'Business',9400),
+    -> (8,'Economy',5000),(8,'Business',8800),
+    -> (9,'Economy',6000),(9,'Business',9900),
+    -> (10,'Economy',6200),(10,'Business',10200);
+Query OK, 20 rows affected (0.01 sec)
+Records: 20  Duplicates: 0  Warnings: 0
+
+mysql> CREATE TABLE Flight_Crew (
+    ->   crew_id INT AUTO_INCREMENT PRIMARY KEY,
+    ->   name VARCHAR(50),
+    ->   role VARCHAR(30),
+    ->   contact_number VARCHAR(15)
+    -> );
+Query OK, 0 rows affected (0.02 sec)
+
+mysql>
+mysql> INSERT INTO Flight_Crew (name,role,contact_number) VALUES
+    -> ('Captain Raj','Pilot','9123456780'),('Neha Singh','Co-Pilot','9234567891'),
+    -> ('Ankit Verma','Attendant','9345678912'),('Rekha Das','Attendant','9456789123'),
+    -> ('Sanjay Kumar','Pilot','9567891234'),('Priya Nair','Co-Pilot','9678912345'),
+    -> ('Deepak Rana','Pilot','9789123456'),('Arjun Mehta','Attendant','9891234567'),
+    -> ('Meena Yadav','Attendant','9902345678'),('Ravi Sharma','Pilot','9012345678'),
+    -> ('Rita Singh','Attendant','9123456789'),('Vikram Gupta','Pilot','9234567890'),
+    -> ('Nisha Patel','Co-Pilot','9345678901'),('Suresh Reddy','Attendant','9456789012'),
+    -> ('Anita Jain','Pilot','9567890123'),('Karan Gill','Co-Pilot','9678901234'),
+    -> ('Leena Dsouza','Attendant','9789012345'),('Gaurav Tiwari','Pilot','9890123456'),
+    -> ('Sneha Roy','Co-Pilot','9901234567'),('Rahul Bhat','Attendant','9012345679');
+Query OK, 20 rows affected (0.01 sec)
+Records: 20  Duplicates: 0  Warnings: 0
+
+mysql> CREATE TABLE Flight_Crew_Assignment (
+    ->   flight_id INT,
+    ->   crew_id INT,
+    ->   duty_date DATE,
+    ->   role_on_flight VARCHAR(30),
+    ->   PRIMARY KEY (flight_id,crew_id),
+    ->   FOREIGN KEY (flight_id) REFERENCES Flight(flight_id),
+    ->   FOREIGN KEY (crew_id) REFERENCES Flight_Crew(crew_id)
+    -> );
+Query OK, 0 rows affected (0.06 sec)
+
+mysql>
+mysql> INSERT INTO Flight_Crew_Assignment (flight_id,crew_id,duty_date,role_on_flight) VALUES
+    -> (1,1,'2025-11-01','Pilot'),(1,2,'2025-11-01','Co-Pilot'),
+    -> (1,3,'2025-11-01','Attendant'),(2,4,'2025-11-01','Attendant'),
+    -> (2,5,'2025-11-02','Pilot'),(3,6,'2025-11-02','Co-Pilot'),
+    -> (3,7,'2025-11-02','Pilot'),(4,8,'2025-11-02','Attendant'),
+    -> (4,9,'2025-11-02','Attendant'),(5,10,'2025-11-03','Pilot'),
+    -> (6,11,'2025-11-03','Attendant'),(7,12,'2025-11-03','Pilot'),
+    -> (8,13,'2025-11-03','Co-Pilot'),(9,14,'2025-11-04','Attendant'),
+    -> (10,15,'2025-11-04','Pilot'),(11,16,'2025-11-05','Co-Pilot'),
+    -> (12,17,'2025-11-05','Attendant'),(13,18,'2025-11-06','Pilot'),
+    -> (14,19,'2025-11-06','Co-Pilot'),(15,20,'2025-11-07','Attendant');
+Query OK, 20 rows affected (0.18 sec)
+Records: 20  Duplicates: 0  Warnings: 0
+
+
+***ALL  TABLES ARE SHOW***
+
+
+
+mysql> select * from Aircraft;
++-------------+--------+--------------+---------------------+-------------+
+| aircraft_id | model  | manufacturer | registration_number | total_seats |
++-------------+--------+--------------+---------------------+-------------+
+|           1 | A320   | Airbus       | AI-3201             |         180 |
+|           2 | A321   | Airbus       | AI-3211             |         200 |
+|           3 | B737   | Boeing       | BG-7371             |         160 |
+|           4 | B747   | Boeing       | BG-7471             |         366 |
+|           5 | A380   | Airbus       | AI-3801             |         500 |
+|           6 | B777   | Boeing       | BG-7771             |         396 |
+|           7 | A319   | Airbus       | AI-3191             |         150 |
+|           8 | E190   | Embraer      | EM-1901             |         120 |
+|           9 | A350   | Airbus       | AI-3501             |         440 |
+|          10 | B767   | Boeing       | BG-7671             |         250 |
+|          11 | B787   | Boeing       | BG-7871             |         300 |
+|          12 | A340   | Airbus       | AI-3401             |         370 |
+|          13 | B757   | Boeing       | BG-7571             |         220 |
+|          14 | A330   | Airbus       | AI-3301             |         290 |
+|          15 | CRJ900 | Bombardier   | CR-9001             |         100 |
+|          16 | E195   | Embraer      | EM-1951             |         130 |
+|          17 | ATR72  | ATR          | AT-7201             |          70 |
+|          18 | B727   | Boeing       | BG-7271             |         180 |
+|          19 | A310   | Airbus       | AI-3101             |         280 |
+|          20 | B707   | Boeing       | BG-7071             |         200 |
++-------------+--------+--------------+---------------------+-------------+
+20 rows in set (0.00 sec)
+
+mysql> select * from flight;
++-----------+---------------+-----------+-------------+---------------------+---------------------+-------------+
+| flight_id | flight_number | origin    | destination | departure_time      | arrival_time        | aircraft_id |
++-----------+---------------+-----------+-------------+---------------------+---------------------+-------------+
+|         1 | AI101         | Delhi     | Mumbai      | 2025-11-01 08:00:00 | 2025-11-01 10:00:00 |           1 |
+|         2 | AI102         | Mumbai    | Chennai     | 2025-11-01 12:00:00 | 2025-11-01 14:00:00 |           2 |
+|         3 | AI103         | Delhi     | Goa         | 2025-11-02 09:00:00 | 2025-11-02 11:30:00 |           3 |
+|         4 | AI104         | Bangalore | Delhi       | 2025-11-02 13:00:00 | 2025-11-02 15:15:00 |           4 |
+|         5 | AI105         | Hyderabad | Kolkata     | 2025-11-03 07:30:00 | 2025-11-03 10:00:00 |           5 |
+|         6 | AI106         | Delhi     | Pune        | 2025-11-03 11:00:00 | 2025-11-03 13:00:00 |           6 |
+|         7 | AI107         | Kolkata   | Delhi       | 2025-11-04 06:45:00 | 2025-11-04 09:15:00 |           7 |
+|         8 | AI108         | Goa       | Mumbai      | 2025-11-04 15:00:00 | 2025-11-04 16:00:00 |           8 |
+|         9 | AI109         | Delhi     | Bangalore   | 2025-11-05 09:00:00 | 2025-11-05 11:30:00 |           9 |
+|        10 | AI110         | Chennai   | Delhi       | 2025-11-05 14:00:00 | 2025-11-05 16:30:00 |          10 |
+|        11 | AI111         | Delhi     | Jaipur      | 2025-11-06 08:00:00 | 2025-11-06 09:00:00 |          11 |
+|        12 | AI112         | Pune      | Delhi       | 2025-11-06 10:30:00 | 2025-11-06 12:30:00 |          12 |
+|        13 | AI113         | Delhi     | Ahmedabad   | 2025-11-07 09:45:00 | 2025-11-07 11:15:00 |          13 |
+|        14 | AI114         | Mumbai    | Goa         | 2025-11-07 07:00:00 | 2025-11-07 08:15:00 |          14 |
+|        15 | AI115         | Goa       | Delhi       | 2025-11-08 17:00:00 | 2025-11-08 19:15:00 |          15 |
+|        16 | AI116         | Chennai   | Pune        | 2025-11-09 06:30:00 | 2025-11-09 08:45:00 |          16 |
+|        17 | AI117         | Delhi     | Lucknow     | 2025-11-09 14:00:00 | 2025-11-09 15:15:00 |          17 |
+|        18 | AI118         | Bangalore | Hyderabad   | 2025-11-10 10:00:00 | 2025-11-10 11:00:00 |          18 |
+|        19 | AI119         | Mumbai    | Delhi       | 2025-11-10 12:00:00 | 2025-11-10 14:00:00 |          19 |
+|        20 | AI120         | Delhi     | Kolkata     | 2025-11-11 09:30:00 | 2025-11-11 12:00:00 |          20 |
++-----------+---------------+-----------+-------------+---------------------+---------------------+-------------+
+20 rows in set (0.00 sec)
+
+mysql> select * from passenger;
++--------------+------------+-----------+----------------+------------------+-----------------+
+| passenger_id | first_name | last_name | contact_number | email            | seat_preference |
++--------------+------------+-----------+----------------+------------------+-----------------+
+|            1 | Amit       | Sharma    | 9876543210     | amit@gmail.com   | Window          |
+|            2 | Priya      | Patil     | 8765432109     | priya@gmail.com  | Aisle           |
+|            3 | Rohit      | Mehta     | 7654321098     | rohit@gmail.com  | Middle          |
+|            4 | Neha       | Joshi     | 9988776655     | neha@gmail.com   | Window          |
+|            5 | Arjun      | Kapoor    | 9876501234     | arjun@gmail.com  | Aisle           |
+|            6 | Sita       | Verma     | 9123456789     | sita@gmail.com   | Middle          |
+|            7 | Raj        | Singh     | 9988001122     | raj@gmail.com    | Window          |
+|            8 | Karan      | Gupta     | 9999999999     | karan@gmail.com  | Aisle           |
+|            9 | Pooja      | Yadav     | 9876123456     | pooja@gmail.com  | Aisle           |
+|           10 | Manish     | Deshmukh  | 9123412341     | manish@gmail.com | Window          |
+|           11 | Simran     | Kaur      | 9988771122     | simran@gmail.com | Window          |
+|           12 | Aditya     | Rao       | 9012345678     | aditya@gmail.com | Middle          |
+|           13 | Rina       | Pillai    | 9090909090     | rina@gmail.com   | Aisle           |
+|           14 | Dev        | Patel     | 9345678123     | dev@gmail.com    | Window          |
+|           15 | Sneha      | Nair      | 9456123789     | sneha@gmail.com  | Aisle           |
+|           16 | Mohit      | Bansal    | 9765432109     | mohit@gmail.com  | Middle          |
+|           17 | Tina       | Dixit     | 9654321789     | tina@gmail.com   | Window          |
+|           18 | Kabir      | Malik     | 9543217890     | kabir@gmail.com  | Window          |
+|           19 | Harsh      | Chopra    | 9123459999     | harsh@gmail.com  | Middle          |
+|           20 | Nisha      | Patil     | 9000012345     | nisha@gmail.com  | Aisle           |
++--------------+------------+-----------+----------------+------------------+-----------------+
+20 rows in set (0.00 sec)
+
+
+mysql> select * from booking;
++------------+--------------+-----------+--------------+--------------------+------------+
+| booking_id | passenger_id | flight_id | booking_date | reservation_status | payment_id |
++------------+--------------+-----------+--------------+--------------------+------------+
+|          1 |            1 |         1 | 2025-10-25   | Confirmed          |          1 |
+|          2 |            2 |         2 | 2025-10-25   | Confirmed          |          2 |
+|          3 |            3 |         3 | 2025-10-26   | Pending            |          3 |
+|          4 |            4 |         4 | 2025-10-26   | Confirmed          |          4 |
+|          5 |            5 |         5 | 2025-10-27   | Confirmed          |          5 |
+|          6 |            6 |         6 | 2025-10-27   | Pending            |          6 |
+|          7 |            7 |         7 | 2025-10-28   | Confirmed          |          7 |
+|          8 |            8 |         8 | 2025-10-28   | Confirmed          |          8 |
+|          9 |            9 |         9 | 2025-10-29   | Pending            |          9 |
+|         10 |           10 |        10 | 2025-10-29   | Confirmed          |         10 |
+|         11 |           11 |        11 | 2025-10-30   | Confirmed          |         11 |
+|         12 |           12 |        12 | 2025-10-30   | Pending            |         12 |
+|         13 |           13 |        13 | 2025-10-31   | Confirmed          |         13 |
+|         14 |           14 |        14 | 2025-10-31   | Confirmed          |         14 |
+|         15 |           15 |        15 | 2025-11-01   | Pending            |         15 |
+|         16 |           16 |        16 | 2025-11-01   | Confirmed          |         16 |
+|         17 |           17 |        17 | 2025-11-02   | Confirmed          |         17 |
+|         18 |           18 |        18 | 2025-11-02   | Confirmed          |         18 |
+|         19 |           19 |        19 | 2025-11-03   | Pending            |         19 |
+|         20 |           20 |        20 | 2025-11-03   | Confirmed          |         20 |
++------------+--------------+-----------+--------------+--------------------+------------+
+20 rows in set (0.00 sec)
+
+mysql> select * from payment;
++------------+---------+--------------+----------------+----------------+
+| payment_id | amount  | payment_date | payment_method | payment_status |
++------------+---------+--------------+----------------+----------------+
+|          1 | 5500.00 | 2025-10-25   | Credit Card    | Paid           |
+|          2 | 6200.00 | 2025-10-26   | UPI            | Paid           |
+|          3 | 4800.00 | 2025-10-26   | Cash           | Pending        |
+|          4 | 7200.00 | 2025-10-27   | Credit Card    | Paid           |
+|          5 | 3600.00 | 2025-10-27   | UPI            | Paid           |
+|          6 | 4100.00 | 2025-10-28   | Cash           | Pending        |
+|          7 | 6900.00 | 2025-10-29   | Credit Card    | Paid           |
+|          8 | 5200.00 | 2025-10-29   | Debit Card     | Paid           |
+|          9 | 4900.00 | 2025-10-30   | UPI            | Paid           |
+|         10 | 5300.00 | 2025-10-30   | Credit Card    | Paid           |
+|         11 | 5700.00 | 2025-10-31   | UPI            | Paid           |
+|         12 | 6000.00 | 2025-10-31   | Cash           | Pending        |
+|         13 | 4600.00 | 2025-11-01   | UPI            | Paid           |
+|         14 | 4800.00 | 2025-11-01   | Credit Card    | Paid           |
+|         15 | 5200.00 | 2025-11-02   | Debit Card     | Paid           |
+|         16 | 5500.00 | 2025-11-02   | UPI            | Paid           |
+|         17 | 6000.00 | 2025-11-03   | Cash           | Paid           |
+|         18 | 4900.00 | 2025-11-03   | UPI            | Paid           |
+|         19 | 5100.00 | 2025-11-04   | Credit Card    | Paid           |
+|         20 | 5300.00 | 2025-11-04   | Cash           | Pending        |
++------------+---------+--------------+----------------+----------------+
+20 rows in set (0.00 sec)
+
+mysql> select * from fare;
++---------+-----------+------------+----------+
+| fare_id | flight_id | seat_class | price    |
++---------+-----------+------------+----------+
+|       1 |         1 | Economy    |  5000.00 |
+|       2 |         1 | Business   |  9000.00 |
+|       3 |         2 | Economy    |  5200.00 |
+|       4 |         2 | Business   |  9500.00 |
+|       5 |         3 | Economy    |  4800.00 |
+|       6 |         3 | Business   |  8800.00 |
+|       7 |         4 | Economy    |  5100.00 |
+|       8 |         4 | Business   |  9100.00 |
+|       9 |         5 | Economy    |  5600.00 |
+|      10 |         5 | Business   |  9700.00 |
+|      11 |         6 | Economy    |  4900.00 |
+|      12 |         6 | Business   |  8900.00 |
+|      13 |         7 | Economy    |  5300.00 |
+|      14 |         7 | Business   |  9400.00 |
+|      15 |         8 | Economy    |  5000.00 |
+|      16 |         8 | Business   |  8800.00 |
+|      17 |         9 | Economy    |  6000.00 |
+|      18 |         9 | Business   |  9900.00 |
+|      19 |        10 | Economy    |  6200.00 |
+|      20 |        10 | Business   | 10200.00 |
++---------+-----------+------------+----------+
+20 rows in set (0.00 sec)
+
+mysql> select * from flight_crew;
++---------+---------------+-----------+----------------+
+| crew_id | name          | role      | contact_number |
++---------+---------------+-----------+----------------+
+|       1 | Captain Raj   | Pilot     | 9123456780     |
+|       2 | Neha Singh    | Co-Pilot  | 9234567891     |
+|       3 | Ankit Verma   | Attendant | 9345678912     |
+|       4 | Rekha Das     | Attendant | 9456789123     |
+|       5 | Sanjay Kumar  | Pilot     | 9567891234     |
+|       6 | Priya Nair    | Co-Pilot  | 9678912345     |
+|       7 | Deepak Rana   | Pilot     | 9789123456     |
+|       8 | Arjun Mehta   | Attendant | 9891234567     |
+|       9 | Meena Yadav   | Attendant | 9902345678     |
+|      10 | Ravi Sharma   | Pilot     | 9012345678     |
+|      11 | Rita Singh    | Attendant | 9123456789     |
+|      12 | Vikram Gupta  | Pilot     | 9234567890     |
+|      13 | Nisha Patel   | Co-Pilot  | 9345678901     |
+|      14 | Suresh Reddy  | Attendant | 9456789012     |
+|      15 | Anita Jain    | Pilot     | 9567890123     |
+|      16 | Karan Gill    | Co-Pilot  | 9678901234     |
+|      17 | Leena Dsouza  | Attendant | 9789012345     |
+|      18 | Gaurav Tiwari | Pilot     | 9890123456     |
+|      19 | Sneha Roy     | Co-Pilot  | 9901234567     |
+|      20 | Rahul Bhat    | Attendant | 9012345679     |
++---------+---------------+-----------+----------------+
+20 rows in set (0.00 sec)
+
+mysql> select * from flight_crew_assignment;
++-----------+---------+------------+----------------+
+| flight_id | crew_id | duty_date  | role_on_flight |
++-----------+---------+------------+----------------+
+|         1 |       1 | 2025-11-01 | Pilot          |
+|         1 |       2 | 2025-11-01 | Co-Pilot       |
+|         1 |       3 | 2025-11-01 | Attendant      |
+|         2 |       4 | 2025-11-01 | Attendant      |
+|         2 |       5 | 2025-11-02 | Pilot          |
+|         3 |       6 | 2025-11-02 | Co-Pilot       |
+|         3 |       7 | 2025-11-02 | Pilot          |
+|         4 |       8 | 2025-11-02 | Attendant      |
+|         4 |       9 | 2025-11-02 | Attendant      |
+|         5 |      10 | 2025-11-03 | Pilot          |
+|         6 |      11 | 2025-11-03 | Attendant      |
+|         7 |      12 | 2025-11-03 | Pilot          |
+|         8 |      13 | 2025-11-03 | Co-Pilot       |
+|         9 |      14 | 2025-11-04 | Attendant      |
+|        10 |      15 | 2025-11-04 | Pilot          |
+|        11 |      16 | 2025-11-05 | Co-Pilot       |
+|        12 |      17 | 2025-11-05 | Attendant      |
+|        13 |      18 | 2025-11-06 | Pilot          |
+|        14 |      19 | 2025-11-06 | Co-Pilot       |
+|        15 |      20 | 2025-11-07 | Attendant      |
++-----------+---------+------------+----------------+
+20 rows in set (0.00 sec)
+
+****************************************************************************************
+mysql> SELECT
+    ->   p.first_name, p.last_name,
+    ->   f.flight_number, f.origin, f.destination, f.departure_time
+    -> FROM Booking b
+    -> JOIN Passenger p ON b.passenger_id = p.passenger_id
+    -> JOIN Flight f ON b.flight_id = f.flight_id;
++------------+-----------+---------------+-----------+-------------+---------------------+
+| first_name | last_name | flight_number | origin    | destination | departure_time      |
++------------+-----------+---------------+-----------+-------------+---------------------+
+| Amit       | Sharma    | AI101         | Delhi     | Mumbai      | 2025-11-01 08:00:00 |
+| Priya      | Patil     | AI102         | Mumbai    | Chennai     | 2025-11-01 12:00:00 |
+| Rohit      | Mehta     | AI103         | Delhi     | Goa         | 2025-11-02 09:00:00 |
+| Neha       | Joshi     | AI104         | Bangalore | Delhi       | 2025-11-02 13:00:00 |
+| Arjun      | Kapoor    | AI105         | Hyderabad | Kolkata     | 2025-11-03 07:30:00 |
+| Sita       | Verma     | AI106         | Delhi     | Pune        | 2025-11-03 11:00:00 |
+| Raj        | Singh     | AI107         | Kolkata   | Delhi       | 2025-11-04 06:45:00 |
+| Karan      | Gupta     | AI108         | Goa       | Mumbai      | 2025-11-04 15:00:00 |
+| Pooja      | Yadav     | AI109         | Delhi     | Bangalore   | 2025-11-05 09:00:00 |
+| Manish     | Deshmukh  | AI110         | Chennai   | Delhi       | 2025-11-05 14:00:00 |
+| Simran     | Kaur      | AI111         | Delhi     | Jaipur      | 2025-11-06 08:00:00 |
+| Aditya     | Rao       | AI112         | Pune      | Delhi       | 2025-11-06 10:30:00 |
+| Rina       | Pillai    | AI113         | Delhi     | Ahmedabad   | 2025-11-07 09:45:00 |
+| Dev        | Patel     | AI114         | Mumbai    | Goa         | 2025-11-07 07:00:00 |
+| Sneha      | Nair      | AI115         | Goa       | Delhi       | 2025-11-08 17:00:00 |
+| Mohit      | Bansal    | AI116         | Chennai   | Pune        | 2025-11-09 06:30:00 |
+| Tina       | Dixit     | AI117         | Delhi     | Lucknow     | 2025-11-09 14:00:00 |
+| Kabir      | Malik     | AI118         | Bangalore | Hyderabad   | 2025-11-10 10:00:00 |
+| Harsh      | Chopra    | AI119         | Mumbai    | Delhi       | 2025-11-10 12:00:00 |
+| Nisha      | Patil     | AI120         | Delhi     | Kolkata     | 2025-11-11 09:30:00 |
++------------+-----------+---------------+-----------+-------------+---------------------+
+20 rows in set (0.00 sec)
+
+mysql> SELECT
+    ->   f.flight_number,
+    ->   COUNT(b.booking_id) AS total_bookings
+    -> FROM Flight f
+    -> LEFT JOIN Booking b ON f.flight_id = b.flight_id
+    -> GROUP BY f.flight_number
+    -> ORDER BY total_bookings DESC;
++---------------+----------------+
+| flight_number | total_bookings |
++---------------+----------------+
+| AI101         |              1 |
+| AI102         |              1 |
+| AI103         |              1 |
+| AI104         |              1 |
+| AI105         |              1 |
+| AI106         |              1 |
+| AI107         |              1 |
+| AI108         |              1 |
+| AI109         |              1 |
+| AI110         |              1 |
+| AI111         |              1 |
+| AI112         |              1 |
+| AI113         |              1 |
+| AI114         |              1 |
+| AI115         |              1 |
+| AI116         |              1 |
+| AI117         |              1 |
+| AI118         |              1 |
+| AI119         |              1 |
+| AI120         |              1 |
++---------------+----------------+
+20 rows in set (0.00 sec)
+
+mysql> SELECT
+    ->   p.first_name, p.last_name,
+    ->   f.flight_number, b.reservation_status
+    -> FROM Booking b
+    -> JOIN Passenger p ON b.passenger_id = p.passenger_id
+    -> JOIN Flight f ON b.flight_id = f.flight_id
+    -> WHERE b.reservation_status = 'Pending';
++------------+-----------+---------------+--------------------+
+| first_name | last_name | flight_number | reservation_status |
++------------+-----------+---------------+--------------------+
+| Rohit      | Mehta     | AI103         | Pending            |
+| Sita       | Verma     | AI106         | Pending            |
+| Pooja      | Yadav     | AI109         | Pending            |
+| Aditya     | Rao       | AI112         | Pending            |
+| Sneha      | Nair      | AI115         | Pending            |
+| Harsh      | Chopra    | AI119         | Pending            |
++------------+-----------+---------------+--------------------+
+6 rows in set (0.00 sec)
+
+mysql> SELECT
+    ->   f.flight_number, f.origin, f.destination,
+    ->   a.model, a.registration_number
+    -> FROM Flight f
+    -> JOIN Aircraft a ON f.aircraft_id = a.aircraft_id;
++---------------+-----------+-------------+--------+---------------------+
+| flight_number | origin    | destination | model  | registration_number |
++---------------+-----------+-------------+--------+---------------------+
+| AI101         | Delhi     | Mumbai      | A320   | AI-3201             |
+| AI102         | Mumbai    | Chennai     | A321   | AI-3211             |
+| AI103         | Delhi     | Goa         | B737   | BG-7371             |
+| AI104         | Bangalore | Delhi       | B747   | BG-7471             |
+| AI105         | Hyderabad | Kolkata     | A380   | AI-3801             |
+| AI106         | Delhi     | Pune        | B777   | BG-7771             |
+| AI107         | Kolkata   | Delhi       | A319   | AI-3191             |
+| AI108         | Goa       | Mumbai      | E190   | EM-1901             |
+| AI109         | Delhi     | Bangalore   | A350   | AI-3501             |
+| AI110         | Chennai   | Delhi       | B767   | BG-7671             |
+| AI111         | Delhi     | Jaipur      | B787   | BG-7871             |
+| AI112         | Pune      | Delhi       | A340   | AI-3401             |
+| AI113         | Delhi     | Ahmedabad   | B757   | BG-7571             |
+| AI114         | Mumbai    | Goa         | A330   | AI-3301             |
+| AI115         | Goa       | Delhi       | CRJ900 | CR-9001             |
+| AI116         | Chennai   | Pune        | E195   | EM-1951             |
+| AI117         | Delhi     | Lucknow     | ATR72  | AT-7201             |
+| AI118         | Bangalore | Hyderabad   | B727   | BG-7271             |
+| AI119         | Mumbai    | Delhi       | A310   | AI-3101             |
+| AI120         | Delhi     | Kolkata     | B707   | BG-7071             |
++---------------+-----------+-------------+--------+---------------------+
+20 rows in set (0.00 sec)
+
+mysql> SELECT
+    ->   SUM(p.amount) AS total_revenue
+    -> FROM Payment p
+    -> WHERE p.payment_status = 'Paid';
++---------------+
+| total_revenue |
++---------------+
+|      86600.00 |
++---------------+
+1 row in set (0.00 sec)
+
+mysql> SELECT first_name, last_name, seat_preference
+    -> FROM Passenger
+    -> WHERE seat_preference = 'Window';
++------------+-----------+-----------------+
+| first_name | last_name | seat_preference |
++------------+-----------+-----------------+
+| Amit       | Sharma    | Window          |
+| Neha       | Joshi     | Window          |
+| Raj        | Singh     | Window          |
+| Manish     | Deshmukh  | Window          |
+| Simran     | Kaur      | Window          |
+| Dev        | Patel     | Window          |
+| Tina       | Dixit     | Window          |
+| Kabir      | Malik     | Window          |
++------------+-----------+-----------------+
+8 rows in set (0.00 sec)
+
+mysql> SELECT
+    ->   f.flight_number,
+    ->   c.name, c.role, a.role_on_flight
+    -> FROM Flight_Crew_Assignment a
+    -> JOIN Flight f ON a.flight_id = f.flight_id
+    -> JOIN Flight_Crew c ON a.crew_id = c.crew_id
+    -> WHERE f.flight_number = 'AI101';
++---------------+-------------+-----------+----------------+
+| flight_number | name        | role      | role_on_flight |
++---------------+-------------+-----------+----------------+
+| AI101         | Captain Raj | Pilot     | Pilot          |
+| AI101         | Neha Singh  | Co-Pilot  | Co-Pilot       |
+| AI101         | Ankit Verma | Attendant | Attendant      |
++---------------+-------------+-----------+----------------+
+3 rows in set (0.04 sec)
+
+mysql> SELECT
+    ->   f.flight_number,
+    ->   fa.seat_class,
+    ->   fa.price
+    -> FROM Flight f
+    -> JOIN Fare fa ON f.flight_id = fa.flight_id
+    -> ORDER BY f.flight_number, fa.seat_class;
++---------------+------------+----------+
+| flight_number | seat_class | price    |
++---------------+------------+----------+
+| AI101         | Business   |  9000.00 |
+| AI101         | Economy    |  5000.00 |
+| AI102         | Business   |  9500.00 |
+| AI102         | Economy    |  5200.00 |
+| AI103         | Business   |  8800.00 |
+| AI103         | Economy    |  4800.00 |
+| AI104         | Business   |  9100.00 |
+| AI104         | Economy    |  5100.00 |
+| AI105         | Business   |  9700.00 |
+| AI105         | Economy    |  5600.00 |
+| AI106         | Business   |  8900.00 |
+| AI106         | Economy    |  4900.00 |
+| AI107         | Business   |  9400.00 |
+| AI107         | Economy    |  5300.00 |
+| AI108         | Business   |  8800.00 |
+| AI108         | Economy    |  5000.00 |
+| AI109         | Business   |  9900.00 |
+| AI109         | Economy    |  6000.00 |
+| AI110         | Business   | 10200.00 |
+| AI110         | Economy    |  6200.00 |
++---------------+------------+----------+
+20 rows in set (0.00 sec)
+
+mysql> SELECT
+    ->   p.first_name, p.last_name, pay.amount
+    -> FROM Booking b
+    -> JOIN Passenger p ON b.passenger_id = p.passenger_id
+    -> JOIN Payment pay ON b.payment_id = pay.payment_id
+    -> ORDER BY pay.amount DESC
+    -> LIMIT 5;
++------------+-----------+---------+
+| first_name | last_name | amount  |
++------------+-----------+---------+
+| Neha       | Joshi     | 7200.00 |
+| Raj        | Singh     | 6900.00 |
+| Priya      | Patil     | 6200.00 |
+| Aditya     | Rao       | 6000.00 |
+| Tina       | Dixit     | 6000.00 |
++------------+-----------+---------+
+5 rows in set (0.00 sec)
+
+mysql> SELECT
+    ->   f.flight_number,
+    ->   COUNT(a.crew_id) AS total_crew
+    -> FROM Flight f
+    -> LEFT JOIN Flight_Crew_Assignment a ON f.flight_id = a.flight_id
+    -> GROUP BY f.flight_number;
++---------------+------------+
+| flight_number | total_crew |
++---------------+------------+
+| AI101         |          3 |
+| AI102         |          2 |
+| AI103         |          2 |
+| AI104         |          2 |
+| AI105         |          1 |
+| AI106         |          1 |
+| AI107         |          1 |
+| AI108         |          1 |
+| AI109         |          1 |
+| AI110         |          1 |
+| AI111         |          1 |
+| AI112         |          1 |
+| AI113         |          1 |
+| AI114         |          1 |
+| AI115         |          1 |
+| AI116         |          0 |
+| AI117         |          0 |
+| AI118         |          0 |
+| AI119         |          0 |
+| AI120         |          0 |
++---------------+------------+
+20 rows in set (0.00 sec)
+
+mysql>
+
+
+
+
+
+
+
+mysql>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
