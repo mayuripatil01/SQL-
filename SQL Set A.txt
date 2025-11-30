@@ -1,0 +1,298 @@
+mysql> show databases;
++---------------------+
+| Database            |
++---------------------+
+| airline_reservation |
+| college             |
+| company_db          |
+| companydb           |
+| cscorner            |
+| information_schema  |
+| julybatch           |
+| library             |
+| mysql               |
+| performance_schema  |
+| setb_db             |
+| student             |
+| students            |
+| sys                 |
++---------------------+
+14 rows in set (0.01 sec)
+
+
+mysql> use companydb;
+Database changed
+mysql> show tables;
++---------------------+
+| Tables_in_companydb |
++---------------------+
+| books               |
+| customers           |
+| employees           |
+| orders              |
+| products            |
+| sales               |
+| students            |
++---------------------+
+7 rows in set (0.00 sec)
+
+mysql> select * from books;
++---------+-----------+----------------------+--------+
+| book_id | author_id | title                | price  |
++---------+-----------+----------------------+--------+
+|       1 |         1 | Learn SQL Basics     | 400.00 |
+|       2 |         1 | Advanced SQL Queries | 650.00 |
+|       3 |         2 | Data Structures in C | 550.00 |
+|       4 |         2 | MySQL Mastery        | 750.00 |
+|       5 |         3 | Database Design      | 900.00 |
++---------+-----------+----------------------+--------+
+5 rows in set (0.00 sec)
+
+mysql> select * from customers;
++-------------+---------------+--------+
+| customer_id | customer_name | region |
++-------------+---------------+--------+
+|           1 | Ramesh Sharma | North  |
+|           2 | Suresh Mehta  | South  |
+|           3 | Neha Kapoor   | East   |
+|           4 | Ankit Verma   | West   |
+|           5 | Poonam Joshi  | North  |
++-------------+---------------+--------+
+5 rows in set (0.00 sec)
+
+mysql> select * from sales;
++---------+-------------+--------------+---------+------------+----------+
+| sale_id | category    | sales_amount | book_id | product_id | quantity |
++---------+-------------+--------------+---------+------------+----------+
+|       1 | Electronics |    120000.00 |       1 |          1 |       10 |
+|       2 | Electronics |     95000.00 |       2 |          2 |        8 |
+|       3 | Books       |     40000.00 |       3 |       NULL |       15 |
+|       4 | Books       |     70000.00 |       4 |       NULL |       20 |
+|       5 | Accessories |     60000.00 |    NULL |          7 |       30 |
+|       6 | Electronics |    150000.00 |       5 |          3 |       12 |
++---------+-------------+--------------+---------+------------+----------+
+6 rows in set (0.00 sec)
+
+mysql> select * from students;
++------------+--------------+-----------+
+| student_id | student_name | course_id |
++------------+--------------+-----------+
+|          1 | Aman Kumar   |       101 |
+|          2 | Anjali Singh |       102 |
+|          3 | Bharat Patel |       103 |
+|          4 | Rohit Sharma |       101 |
+|          5 | Aarti Mehta  |       102 |
+|          6 | Pooja Das    |       104 |
+|          7 | Aakash Jain  |       103 |
+|          8 | Tina Roy     |       101 |
++------------+--------------+-----------+
+8 rows in set (0.00 sec)
+
+mysql> select * from employees;
++-------------+--------------+---------------+----------+
+| employee_id | name         | department_id | salary   |
++-------------+--------------+---------------+----------+
+|           1 | Amit Sharma  |             1 | 65000.00 |
+|           2 | Riya Patel   |             2 | 48000.00 |
+|           3 | Vikram Singh |             1 | 72000.00 |
+|           4 | Neha Gupta   |             3 | 55000.00 |
+|           5 | Karan Mehta  |             2 | 50000.00 |
+|           6 | Priya Das    |             1 | 80000.00 |
+|           7 | Arjun Verma  |             3 | 30000.00 |
+|           8 | Sonal Jain   |             2 | 90000.00 |
++-------------+--------------+---------------+----------+
+8 rows in set (0.00 sec)
+
+mysql> SELECT name, salary
+    -> FROM Employees
+    -> ORDER BY salary DESC;
++--------------+----------+
+| name         | salary   |
++--------------+----------+
+| Sonal Jain   | 90000.00 |
+| Priya Das    | 80000.00 |
+| Vikram Singh | 72000.00 |
+| Amit Sharma  | 65000.00 |
+| Neha Gupta   | 55000.00 |
+| Karan Mehta  | 50000.00 |
+| Riya Patel   | 48000.00 |
+| Arjun Verma  | 30000.00 |
++--------------+----------+
+8 rows in set (0.00 sec)
+
+mysql> SELECT name, salary
+    -> FROM Employees
+    -> ORDER BY salary DESC
+    -> LIMIT 5;
++--------------+----------+
+| name         | salary   |
++--------------+----------+
+| Sonal Jain   | 90000.00 |
+| Priya Das    | 80000.00 |
+| Vikram Singh | 72000.00 |
+| Amit Sharma  | 65000.00 |
+| Neha Gupta   | 55000.00 |
++--------------+----------+
+5 rows in set (0.00 sec)
+
+mysql> SELECT *
+    -> FROM Employees
+    -> LIMIT 3, 5;
++-------------+-------------+---------------+----------+
+| employee_id | name        | department_id | salary   |
++-------------+-------------+---------------+----------+
+|           4 | Neha Gupta  |             3 | 55000.00 |
+|           5 | Karan Mehta |             2 | 50000.00 |
+|           6 | Priya Das   |             1 | 80000.00 |
+|           7 | Arjun Verma |             3 | 30000.00 |
+|           8 | Sonal Jain  |             2 | 90000.00 |
++-------------+-------------+---------------+----------+
+5 rows in set (0.00 sec)
+
+mysql> SELECT department_id, COUNT(*) AS total_employees
+    -> FROM Employees
+    -> GROUP BY department_id;
++---------------+-----------------+
+| department_id | total_employees |
++---------------+-----------------+
+|             1 |               3 |
+|             2 |               3 |
+|             3 |               2 |
++---------------+-----------------+
+3 rows in set (0.00 sec)
+
+mysql> SELECT department_id, AVG(salary) AS avg_salary
+    -> FROM Employees
+    -> GROUP BY department_id
+    -> HAVING AVG(salary) > 50000;
++---------------+--------------+
+| department_id | avg_salary   |
++---------------+--------------+
+|             1 | 72333.333333 |
+|             2 | 62666.666667 |
++---------------+--------------+
+2 rows in set (0.00 sec)
+
+mysql> SELECT *
+    -> FROM Products
+    -> WHERE product_name LIKE '%Laptop%';
++------------+--------------+-------------+----------+
+| product_id | product_name | category    | price    |
++------------+--------------+-------------+----------+
+|          1 | Dell Laptop  | Electronics | 75000.00 |
+|          3 | Asus Laptop  | Electronics | 60000.00 |
++------------+--------------+-------------+----------+
+2 rows in set (0.00 sec)
+
+mysql> SELECT SUBSTRING(student_name, 1, 3) AS first_three_letters
+    -> FROM Students;
++---------------------+
+| first_three_letters |
++---------------------+
+| Ama                 |
+| Anj                 |
+| Bha                 |
+| Roh                 |
+| Aar                 |
+| Poo                 |
+| Aak                 |
+| Tin                 |
++---------------------+
+8 rows in set (0.00 sec)
+
+mysql> SELECT *
+    -> FROM Students
+    -> WHERE student_name LIKE 'A%';
++------------+--------------+-----------+
+| student_id | student_name | course_id |
++------------+--------------+-----------+
+|          1 | Aman Kumar   |       101 |
+|          2 | Anjali Singh |       102 |
+|          5 | Aarti Mehta  |       102 |
+|          7 | Aakash Jain  |       103 |
++------------+--------------+-----------+
+4 rows in set (0.00 sec)
+
+mysql> SELECT MONTH(order_date) AS month_number, COUNT(*) AS total_orders
+    -> FROM Orders
+    -> GROUP BY MONTH(order_date)
+    -> HAVING COUNT(*) > 100;
+Empty set (0.00 sec)
+
+mysql> SELECT MONTH(order_date) AS month_number, COUNT(*) AS total_orders
+    -> FROM Orders
+    -> GROUP BY MONTH(order_date)
+    -> HAVING COUNT(*) > 10;
+Empty set (0.00 sec)
+
+mysql> SELECT category,
+    ->        SUM(sales_amount) AS total_sales,
+    ->        AVG(sales_amount) AS avg_sales
+    -> FROM Sales
+    -> GROUP BY category
+    -> HAVING SUM(sales_amount) > 1000;
++-------------+-------------+---------------+
+| category    | total_sales | avg_sales     |
++-------------+-------------+---------------+
+| Electronics |   365000.00 | 121666.666667 |
+| Books       |   110000.00 |  55000.000000 |
+| Accessories |    60000.00 |  60000.000000 |
++-------------+-------------+---------------+
+3 rows in set (0.00 sec)
+
+mysql> SELECT COUNT(*) FROM Employees;
++----------+
+| COUNT(*) |
++----------+
+|        8 |
++----------+
+1 row in set (0.01 sec)
+
+mysql> SELECT LENGTH('Database');
++--------------------+
+| LENGTH('Database') |
++--------------------+
+|                  8 |
++--------------------+
+1 row in set (0.00 sec)
+
+mysql> SELECT UPPER('hello world');
++----------------------+
+| UPPER('hello world') |
++----------------------+
+| HELLO WORLD          |
++----------------------+
+1 row in set (0.00 sec)
+
+mysql> SELECT c.region, SUM(o.total_amount) AS total_order_amount
+    -> FROM Orders o
+    -> JOIN Customers c ON o.customer_id = c.customer_id
+    -> GROUP BY c.region
+    -> HAVING SUM(o.total_amount) > 100000;
+Empty set (0.00 sec)
+
+mysql> SELECT b.author_id, SUM(s.quantity) AS total_books_sold
+    -> FROM Books b
+    -> JOIN Sales s ON b.book_id = s.book_id
+    -> GROUP BY b.author_id
+    -> HAVING SUM(s.quantity) > 100;
+Empty set (0.00 sec)
+
+mysql> SELECT b.author_id, SUM(s.quantity) AS total_books_sold
+    -> FROM Books b
+    -> JOIN Sales s ON b.book_id = s.book_id
+    -> GROUP BY b.author_id
+    -> HAVING SUM(s.quantity) > 10;
++-----------+------------------+
+| author_id | total_books_sold |
++-----------+------------------+
+|         1 |               18 |
+|         2 |               35 |
+|         3 |               12 |
++-----------+------------------+
+3 rows in set (0.00 sec)
+
+mysql>
+
+
+

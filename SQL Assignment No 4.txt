@@ -1,0 +1,472 @@
+DQL 
+3  ASSIGNMENT 
+mysql> show databases;
++---------------------+
+| Database            |
++---------------------+
+| airline_reservation |
+| college             |
+| company_db          |
+| cscorner            |
+| information_schema  |
+| julybatch           |
+| library             |
+| mysql               |
+| performance_schema  |
+| student             |
+| students            |
+| sys                 |
++---------------------+
+12 rows in set (0.08 sec)
+
+mysql> use company_db;
+Database changed
+
+mysql> CREATE TABLE employees (
+    ->     employee_id INT PRIMARY KEY,
+    ->     first_name VARCHAR(20),
+    ->     last_name VARCHAR(25),
+    ->     email VARCHAR(30),
+    ->     phone_number VARCHAR(20),
+    ->     hire_date DATE,
+    ->     job_id VARCHAR(20),
+    ->     salary DECIMAL(10,2),
+    ->     commission_pct DECIMAL(4,2),
+    ->     manager_id INT,
+    ->     department_id INT);
+Query OK, 0 rows affected (0.22 sec)
+
+ysql> INSERT INTO employees VALUES
+    -> (101, 'John', 'King', 'john.king@example.com', '1234567890', '1987-06-17', 'MANAGER', 24000.00, NULL, NULL, 100),
+    -> (102, 'Neena', 'Kochhar', 'neena.kochhar@example.com', '1234567891', '1989-09-21', 'ADMIN', 17000.00, NULL, 101, 90),
+    -> (103, 'Lex', 'De Haan', 'lex.dehaan@example.com', '1234567892', '1993-01-13', 'ACCOUNTANT', 9000.00, NULL, 102, 90),
+    -> (104, 'Alexander', 'Hunold', 'alex.hunold@example.com', '1234567893', '1990-06-03', 'PROGRAMMER', 4800.00, NULL, 103, 60),
+    -> (105, 'Bruce', 'Ernst', 'bruce.ernst@example.com', '1234567894', '1991-05-21', 'PROGRAMMER', 6000.00, NULL, 103, 60),
+    -> (106, 'David', 'Austin', 'david.austin@example.com', '1234567895', '1997-07-25', 'SHIPPING CLERK', 4200.00, NULL, 104, 50),
+    -> (107, 'Valli', 'Pataballa', 'valli.pataballa@example.com', '1234567896', '1998-02-15', 'SHIPPING CLERK', 4100.00, NULL, 104, 50),
+    -> (108, 'Diana', 'Lorentz', 'diana.lorentz@example.com', '1234567897', '1999-11-22', 'PROGRAMMER', 11500.00, NULL, 103, 100),
+    -> (109, 'Nancy', 'Greenberg', 'nancy.greenberg@example.com', '1234567898', '1992-08-14', 'HR', 9500.00, NULL, 102, 30),
+    -> (110, 'Daniel', 'Faviet', 'daniel.faviet@example.com', '1234567899', '1987-03-17', 'ACCOUNTANT', 12000.00, NULL, 103, 90),
+    -> (111, 'Sarah', 'Bell', 'sarah.bell@example.com', '1234567800', '1987-04-20', 'SHIPPING CLERK', 14500.00, NULL, 104, 30),
+    -> (112, 'Samuel', 'Ford', 'samuel.ford@example.com', '1234567801', '1988-05-09', 'PROGRAMMER', 15000.00, NULL, 103, 30),
+    -> (113, 'Blake', 'Scott', 'blake.scott@example.com', '1234567802', '1987-12-25', 'MANAGER', 17500.00, NULL, NULL, 100),
+    -> (114, 'Michael', 'Chen', 'michael.chen@example.com', '1234567803', '1987-10-10', 'SHIPPING CLERK', 7000.00, NULL, 104, 30),
+    -> (115, 'Robert', 'Grant', 'robert.grant@example.com', '1234567804', '1990-09-15', 'PROGRAMMER', 16000.00, NULL, 103, 60);
+Query OK, 15 rows affected (0.04 sec)
+Records: 15  Duplicates: 0  Warnings: 0
+
+mysql> SELECT * FROM employees;
++-------------+------------+-----------+-----------------------------+--------------+------------+----------------+----------+----------------+------------+---------------+
+| employee_id | first_name | last_name | email                       | phone_number | hire_date  | job_id         | salary   | commission_pct | manager_id | department_id |
++-------------+------------+-----------+-----------------------------+--------------+------------+----------------+----------+----------------+------------+---------------+
+|         101 | John       | King      | john.king@example.com       | 1234567890   | 1987-06-17 | MANAGER        | 24000.00 |           NULL |       NULL |           100 |
+|         102 | Neena      | Kochhar   | neena.kochhar@example.com   | 1234567891   | 1989-09-21 | ADMIN          | 17000.00 |           NULL |        101 |            90 |
+|         103 | Lex        | De Haan   | lex.dehaan@example.com      | 1234567892   | 1993-01-13 | ACCOUNTANT     |  9000.00 |           NULL |        102 |            90 |
+|         104 | Alexander  | Hunold    | alex.hunold@example.com     | 1234567893   | 1990-06-03 | PROGRAMMER     |  4800.00 |           NULL |        103 |            60 |
+|         105 | Bruce      | Ernst     | bruce.ernst@example.com     | 1234567894   | 1991-05-21 | PROGRAMMER     |  6000.00 |           NULL |        103 |            60 |
+|         106 | David      | Austin    | david.austin@example.com    | 1234567895   | 1997-07-25 | SHIPPING CLERK |  4200.00 |           NULL |        104 |            50 |
+|         107 | Valli      | Pataballa | valli.pataballa@example.com | 1234567896   | 1998-02-15 | SHIPPING CLERK |  4100.00 |           NULL |        104 |            50 |
+|         108 | Diana      | Lorentz   | diana.lorentz@example.com   | 1234567897   | 1999-11-22 | PROGRAMMER     | 11500.00 |           NULL |        103 |           100 |
+|         109 | Nancy      | Greenberg | nancy.greenberg@example.com | 1234567898   | 1992-08-14 | HR             |  9500.00 |           NULL |        102 |            30 |
+|         110 | Daniel     | Faviet    | daniel.faviet@example.com   | 1234567899   | 1987-03-17 | ACCOUNTANT     | 12000.00 |           NULL |        103 |            90 |
+|         111 | Sarah      | Bell      | sarah.bell@example.com      | 1234567800   | 1987-04-20 | SHIPPING CLERK | 14500.00 |           NULL |        104 |            30 |
+|         112 | Samuel     | Ford      | samuel.ford@example.com     | 1234567801   | 1988-05-09 | PROGRAMMER     | 15000.00 |           NULL |        103 |            30 |
+|         113 | Blake      | Scott     | blake.scott@example.com     | 1234567802   | 1987-12-25 | MANAGER        | 17500.00 |           NULL |       NULL |           100 |
+|         114 | Michael    | Chen      | michael.chen@example.com    | 1234567803   | 1987-10-10 | SHIPPING CLERK |  7000.00 |           NULL |        104 |            30 |
+|         115 | Robert     | Grant     | robert.grant@example.com    | 1234567804   | 1990-09-15 | PROGRAMMER     | 16000.00 |           NULL |        103 |            60 |
++-------------+------------+-----------+-----------------------------+--------------+------------+----------------+----------+----------------+------------+---------------+
+15 rows in set (0.00 sec)
+
+
+mysql> SELECT first_name AS "First Name", last_name AS "Last Name"
+    -> FROM employees;
++------------+-----------+
+| First Name | Last Name |
++------------+-----------+
+| John       | King      |
+| Neena      | Kochhar   |
+| Lex        | De Haan   |
+| Alexander  | Hunold    |
+| Bruce      | Ernst     |
+| David      | Austin    |
+| Valli      | Pataballa |
+| Diana      | Lorentz   |
+| Nancy      | Greenberg |
+| Daniel     | Faviet    |
+| Sarah      | Bell      |
+| Samuel     | Ford      |
+| Blake      | Scott     |
+| Michael    | Chen      |
+| Robert     | Grant     |
++------------+-----------+
+15 rows in set (0.00 sec)
+
+mysql> SELECT DISTINCT department_id
+    -> FROM employees;
++---------------+
+| department_id |
++---------------+
+|           100 |
+|            90 |
+|            60 |
+|            50 |
+|            30 |
++---------------+
+5 rows in set (0.00 sec)
+
+mysql> SELECT *
+    -> FROM employees
+    -> ORDER BY first_name DESC;
++-------------+------------+-----------+-----------------------------+--------------+------------+----------------+----------+----------------+------------+---------------+
+| employee_id | first_name | last_name | email                       | phone_number | hire_date  | job_id         | salary   | commission_pct | manager_id | department_id |
++-------------+------------+-----------+-----------------------------+--------------+------------+----------------+----------+----------------+------------+---------------+
+|         107 | Valli      | Pataballa | valli.pataballa@example.com | 1234567896   | 1998-02-15 | SHIPPING CLERK |  4100.00 |           NULL |        104 |            50 |
+|         111 | Sarah      | Bell      | sarah.bell@example.com      | 1234567800   | 1987-04-20 | SHIPPING CLERK | 14500.00 |           NULL |        104 |            30 |
+|         112 | Samuel     | Ford      | samuel.ford@example.com     | 1234567801   | 1988-05-09 | PROGRAMMER     | 15000.00 |           NULL |        103 |            30 |
+|         115 | Robert     | Grant     | robert.grant@example.com    | 1234567804   | 1990-09-15 | PROGRAMMER     | 16000.00 |           NULL |        103 |            60 |
+|         102 | Neena      | Kochhar   | neena.kochhar@example.com   | 1234567891   | 1989-09-21 | ADMIN          | 17000.00 |           NULL |        101 |            90 |
+|         109 | Nancy      | Greenberg | nancy.greenberg@example.com | 1234567898   | 1992-08-14 | HR             |  9500.00 |           NULL |        102 |            30 |
+|         114 | Michael    | Chen      | michael.chen@example.com    | 1234567803   | 1987-10-10 | SHIPPING CLERK |  7000.00 |           NULL |        104 |            30 |
+|         103 | Lex        | De Haan   | lex.dehaan@example.com      | 1234567892   | 1993-01-13 | ACCOUNTANT     |  9000.00 |           NULL |        102 |            90 |
+|         101 | John       | King      | john.king@example.com       | 1234567890   | 1987-06-17 | MANAGER        | 24000.00 |           NULL |       NULL |           100 |
+|         108 | Diana      | Lorentz   | diana.lorentz@example.com   | 1234567897   | 1999-11-22 | PROGRAMMER     | 11500.00 |           NULL |        103 |           100 |
+|         106 | David      | Austin    | david.austin@example.com    | 1234567895   | 1997-07-25 | SHIPPING CLERK |  4200.00 |           NULL |        104 |            50 |
+|         110 | Daniel     | Faviet    | daniel.faviet@example.com   | 1234567899   | 1987-03-17 | ACCOUNTANT     | 12000.00 |           NULL |        103 |            90 |
+|         105 | Bruce      | Ernst     | bruce.ernst@example.com     | 1234567894   | 1991-05-21 | PROGRAMMER     |  6000.00 |           NULL |        103 |            60 |
+|         113 | Blake      | Scott     | blake.scott@example.com     | 1234567802   | 1987-12-25 | MANAGER        | 17500.00 |           NULL |       NULL |           100 |
+|         104 | Alexander  | Hunold    | alex.hunold@example.com     | 1234567893   | 1990-06-03 | PROGRAMMER     |  4800.00 |           NULL |        103 |            60 |
++-------------+------------+-----------+-----------------------------+--------------+------------+----------------+----------+----------------+------------+---------------+
+15 rows in set (0.00 sec)
+
+mysql> SELECT first_name, last_name, salary, (salary * 0.15) AS PF
+    -> FROM employees;
++------------+-----------+----------+-----------+
+| first_name | last_name | salary   | PF        |
++------------+-----------+----------+-----------+
+| John       | King      | 24000.00 | 3600.0000 |
+| Neena      | Kochhar   | 17000.00 | 2550.0000 |
+| Lex        | De Haan   |  9000.00 | 1350.0000 |
+| Alexander  | Hunold    |  4800.00 |  720.0000 |
+| Bruce      | Ernst     |  6000.00 |  900.0000 |
+| David      | Austin    |  4200.00 |  630.0000 |
+| Valli      | Pataballa |  4100.00 |  615.0000 |
+| Diana      | Lorentz   | 11500.00 | 1725.0000 |
+| Nancy      | Greenberg |  9500.00 | 1425.0000 |
+| Daniel     | Faviet    | 12000.00 | 1800.0000 |
+| Sarah      | Bell      | 14500.00 | 2175.0000 |
+| Samuel     | Ford      | 15000.00 | 2250.0000 |
+| Blake      | Scott     | 17500.00 | 2625.0000 |
+| Michael    | Chen      |  7000.00 | 1050.0000 |
+| Robert     | Grant     | 16000.00 | 2400.0000 |
++------------+-----------+----------+-----------+
+15 rows in set (0.00 sec)
+
+mysql> SELECT employee_id, first_name, last_name, salary
+    -> FROM employees
+    -> ORDER BY salary ASC;
++-------------+------------+-----------+----------+
+| employee_id | first_name | last_name | salary   |
++-------------+------------+-----------+----------+
+|         107 | Valli      | Pataballa |  4100.00 |
+|         106 | David      | Austin    |  4200.00 |
+|         104 | Alexander  | Hunold    |  4800.00 |
+|         105 | Bruce      | Ernst     |  6000.00 |
+|         114 | Michael    | Chen      |  7000.00 |
+|         103 | Lex        | De Haan   |  9000.00 |
+|         109 | Nancy      | Greenberg |  9500.00 |
+|         108 | Diana      | Lorentz   | 11500.00 |
+|         110 | Daniel     | Faviet    | 12000.00 |
+|         111 | Sarah      | Bell      | 14500.00 |
+|         112 | Samuel     | Ford      | 15000.00 |
+|         115 | Robert     | Grant     | 16000.00 |
+|         102 | Neena      | Kochhar   | 17000.00 |
+|         113 | Blake      | Scott     | 17500.00 |
+|         101 | John       | King      | 24000.00 |
++-------------+------------+-----------+----------+
+15 rows in set (0.00 sec)
+
+mysql> SELECT SUM(salary) AS Total_Salaries
+    -> FROM employees;
++----------------+
+| Total_Salaries |
++----------------+
+|      172100.00 |
++----------------+
+1 row in set (0.00 sec)
+
+mysql> SELECT MAX(salary) AS Maximum_Salary, MIN(salary) AS Minimum_Salary
+    -> FROM employees;
++----------------+----------------+
+| Maximum_Salary | Minimum_Salary |
++----------------+----------------+
+|       24000.00 |        4100.00 |
++----------------+----------------+
+1 row in set (0.00 sec)
+
+mysql> SELECT AVG(salary) AS Average_Salary, COUNT(*) AS Number_of_Employees
+    -> FROM employees;
++----------------+---------------------+
+| Average_Salary | Number_of_Employees |
++----------------+---------------------+
+|   11473.333333 |                  15 |
++----------------+---------------------+
+1 row in set (0.00 sec)
+
+mysql> SELECT COUNT(*) AS Total_Employees
+    -> FROM employees;
++-----------------+
+| Total_Employees |
++-----------------+
+|              15 |
++-----------------+
+1 row in set (0.01 sec)
+
+mysql> SELECT COUNT(DISTINCT job_id) AS Number_of_Jobs
+    -> FROM employees;
++----------------+
+| Number_of_Jobs |
++----------------+
+|              6 |
++----------------+
+1 row in set (0.00 sec)
+
+mysql>SELECT *
+    -> FROM employees
+    -> LIMIT 10;
++-------------+------------+-----------+-----------------------------+--------------+------------+----------------+----------+----------------+------------+---------------+
+| employee_id | first_name | last_name | email                       | phone_number | hire_date  | job_id         | salary   | commission_pct | manager_id | department_id |
++-------------+------------+-----------+-----------------------------+--------------+------------+----------------+----------+----------------+------------+---------------+
+|         101 | John       | King      | john.king@example.com       | 1234567890   | 1987-06-17 | MANAGER        | 24000.00 |           NULL |       NULL |           100 |
+|         102 | Neena      | Kochhar   | neena.kochhar@example.com   | 1234567891   | 1989-09-21 | ADMIN          | 17000.00 |           NULL |        101 |            90 |
+|         103 | Lex        | De Haan   | lex.dehaan@example.com      | 1234567892   | 1993-01-13 | ACCOUNTANT     |  9000.00 |           NULL |        102 |            90 |
+|         104 | Alexander  | Hunold    | alex.hunold@example.com     | 1234567893   | 1990-06-03 | PROGRAMMER     |  4800.00 |           NULL |        103 |            60 |
+|         105 | Bruce      | Ernst     | bruce.ernst@example.com     | 1234567894   | 1991-05-21 | PROGRAMMER     |  6000.00 |           NULL |        103 |            60 |
+|         106 | David      | Austin    | david.austin@example.com    | 1234567895   | 1997-07-25 | SHIPPING CLERK |  4200.00 |           NULL |        104 |            50 |
+|         107 | Valli      | Pataballa | valli.pataballa@example.com | 1234567896   | 1998-02-15 | SHIPPING CLERK |  4100.00 |           NULL |        104 |            50 |
+|         108 | Diana      | Lorentz   | diana.lorentz@example.com   | 1234567897   | 1999-11-22 | PROGRAMMER     | 11500.00 |           NULL |        103 |           100 |
+|         109 | Nancy      | Greenberg | nancy.greenberg@example.com | 1234567898   | 1992-08-14 | HR             |  9500.00 |           NULL |        102 |            30 |
+|         110 | Daniel     | Faviet    | daniel.faviet@example.com   | 1234567899   | 1987-03-17 | ACCOUNTANT     | 12000.00 |           NULL |        103 |            90 |
++-------------+------------+-----------+-----------------------------+--------------+------------+----------------+----------+----------------+------------+---------------+
+10 rows in set (0.00 sec)
+
+mysql> SELECT first_name, last_name, salary
+    -> FROM employees
+    -> WHERE salary NOT BETWEEN 10000 AND 15000;
++------------+-----------+----------+
+| first_name | last_name | salary   |
++------------+-----------+----------+
+| John       | King      | 24000.00 |
+| Neena      | Kochhar   | 17000.00 |
+| Lex        | De Haan   |  9000.00 |
+| Alexander  | Hunold    |  4800.00 |
+| Bruce      | Ernst     |  6000.00 |
+| David      | Austin    |  4200.00 |
+| Valli      | Pataballa |  4100.00 |
+| Nancy      | Greenberg |  9500.00 |
+| Blake      | Scott     | 17500.00 |
+| Michael    | Chen      |  7000.00 |
+| Robert     | Grant     | 16000.00 |
++------------+-----------+----------+
+11 rows in set (0.00 sec)
+
+mysql> SELECT first_name, last_name, department_id
+    -> FROM employees
+    -> WHERE department_id IN (30, 100)
+    -> ORDER BY department_id ASC;
++------------+-----------+---------------+
+| first_name | last_name | department_id |
++------------+-----------+---------------+
+| Nancy      | Greenberg |            30 |
+| Sarah      | Bell      |            30 |
+| Samuel     | Ford      |            30 |
+| Michael    | Chen      |            30 |
+| John       | King      |           100 |
+| Diana      | Lorentz   |           100 |
+| Blake      | Scott     |           100 |
++------------+-----------+---------------+
+7 rows in set (0.00 sec)
+
+mysql> SELECT first_name, last_name, salary
+    -> FROM employees
+    -> WHERE salary NOT BETWEEN 10000 AND 15000
+    ->   AND department_id IN (30, 100);
++------------+-----------+----------+
+| first_name | last_name | salary   |
++------------+-----------+----------+
+| John       | King      | 24000.00 |
+| Nancy      | Greenberg |  9500.00 |
+| Blake      | Scott     | 17500.00 |
+| Michael    | Chen      |  7000.00 |
++------------+-----------+----------+
+4 rows in set (0.00 sec)
+
+mysql> SELECT first_name, last_name, hire_date
+    -> FROM employees
+    -> WHERE YEAR(hire_date) = 1987;
++------------+-----------+------------+
+| first_name | last_name | hire_date  |
++------------+-----------+------------+
+| John       | King      | 1987-06-17 |
+| Daniel     | Faviet    | 1987-03-17 |
+| Sarah      | Bell      | 1987-04-20 |
+| Blake      | Scott     | 1987-12-25 |
+| Michael    | Chen      | 1987-10-10 |
++------------+-----------+------------+
+5 rows in set (0.00 sec)
+
+mysql> SELECT first_name
+    -> FROM employees
+    -> WHERE first_name LIKE '%b%' AND first_name LIKE '%c%';
++------------+
+| first_name |
++------------+
+| Bruce      |
++------------+
+1 row in set (0.00 sec)
+
+mysql> SELECT last_name, job_id, salary
+    -> FROM employees
+    -> WHERE job_id IN ('PROGRAMMER', 'SHIPPING CLERK')
+    ->   AND salary NOT IN (4500, 10000, 15000);
++-----------+----------------+----------+
+| last_name | job_id         | salary   |
++-----------+----------------+----------+
+| Hunold    | PROGRAMMER     |  4800.00 |
+| Ernst     | PROGRAMMER     |  6000.00 |
+| Austin    | SHIPPING CLERK |  4200.00 |
+| Pataballa | SHIPPING CLERK |  4100.00 |
+| Lorentz   | PROGRAMMER     | 11500.00 |
+| Bell      | SHIPPING CLERK | 14500.00 |
+| Chen      | SHIPPING CLERK |  7000.00 |
+| Grant     | PROGRAMMER     | 16000.00 |
++-----------+----------------+----------+
+8 rows in set (0.00 sec)
+
+mysql> SELECT last_name
+    -> FROM employees
+    -> WHERE LENGTH(last_name) = 6;
++-----------+
+| last_name |
++-----------+
+| Hunold    |
+| Austin    |
+| Faviet    |
++-----------+
+3 rows in set (0.01 sec)
+
+mysql> SELECT last_name
+    -> FROM employees
+    -> WHERE last_name LIKE '__e%';
++-----------+
+| last_name |
++-----------+
+| Greenberg |
+| Chen      |
++-----------+
+2 rows in set (0.00 sec)
+
+mysql> SELECT DISTINCT job_id
+    -> FROM employees;
++----------------+
+| job_id         |
++----------------+
+| MANAGER        |
+| ADMIN          |
+| ACCOUNTANT     |
+| PROGRAMMER     |
+| SHIPPING CLERK |
+| HR             |
++----------------+
+6 rows in set (0.00 sec)
+
+mysql> SELECT *
+    -> FROM employees
+    -> WHERE last_name IN ('BLAKE', 'SCOTT', 'KING', 'FORD');
++-------------+------------+-----------+-------------------------+--------------+------------+------------+----------+----------------+------------+---------------+
+| employee_id | first_name | last_name | email                   | phone_number | hire_date  | job_id     | salary   | commission_pct | manager_id | department_id |
++-------------+------------+-----------+-------------------------+--------------+------------+------------+----------+----------------+------------+---------------+
+|         101 | John       | King      | john.king@example.com   | 1234567890   | 1987-06-17 | MANAGER    | 24000.00 |           NULL |       NULL |           100 |
+|         112 | Samuel     | Ford      | samuel.ford@example.com | 1234567801   | 1988-05-09 | PROGRAMMER | 15000.00 |           NULL |        103 |            30 |
+|         113 | Blake      | Scott     | blake.scott@example.com | 1234567802   | 1987-12-25 | MANAGER    | 17500.00 |           NULL |       NULL |           100 |
++-------------+------------+-----------+-------------------------+--------------+------------+------------+----------+----------------+------------+---------------+
+3 rows in set (0.00 sec)
+
+mysql>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

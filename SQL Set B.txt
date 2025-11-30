@@ -1,0 +1,300 @@
+SQL Set B Assinment 
+
+
+mysql> show databases;
++---------------------+
+| Database            |
++---------------------+
+| airline_reservation |
+| college             |
+| company_db          |
+| companydb           |
+| cscorner            |
+| information_schema  |
+| julybatch           |
+| library             |
+| mysql               |
+| performance_schema  |
+| setb_db             |
+| student             |
+| students            |
+| sys                 |
++---------------------+
+14 rows in set (0.01 sec)
+
+mysql> use setb_db;
+Database changed
+mysql> show tables;
++-------------------+
+| Tables_in_setb_db |
++-------------------+
+| customers         |
+| employees         |
+| orders            |
+| products          |
+| sales             |
+| students          |
++-------------------+
+6 rows in set (0.00 sec)
+
+
+mysql> select * from customers;
++-------------+--------------+---------+--------------+
+| customer_id | customerName | city    | phone_number |
++-------------+--------------+---------+--------------+
+|           1 | Amit Sharma  | Delhi   | 9876543210   |
+|           2 | Neha Patel   | Mumbai  | 9823456789   |
+|           3 | Rohit Singh  | Kolkata | 9832145678   |
+|           4 | Kiran Das    | Chennai | 9811122233   |
+|           5 | Sonal Mehta  | Pune    | 9845671234   |
+|           6 | Rajesh Kumar | Delhi   | 9851234567   |
++-------------+--------------+---------+--------------+
+6 rows in set (0.00 sec)
+
+mysql> select * from employees;
++-------------+--------------+---------------+-----------+
+| employee_id | name         | department_id | salary    |
++-------------+--------------+---------------+-----------+
+|           1 | Aman Gupta   |             1 |  65000.00 |
+|           2 | Riya Sharma  |             1 |  75000.00 |
+|           3 | Karan Mehta  |             2 |  50000.00 |
+|           4 | Suman Patel  |             2 |  90000.00 |
+|           5 | Priya Verma  |             3 | 120000.00 |
+|           6 | Vikram Singh |             3 |  70000.00 |
++-------------+--------------+---------------+-----------+
+6 rows in set (0.00 sec)
+
+mysql> select * from order;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'order' at line 1
+mysql> select * from orders;
++----------+-------------+------------+--------------+
+| order_id | customer_id | order_date | total_amount |
++----------+-------------+------------+--------------+
+|        1 |           1 | 2024-01-15 |     35000.00 |
+|        2 |           1 | 2024-02-18 |     40000.00 |
+|        3 |           1 | 2024-03-20 |     45000.00 |
+|        4 |           2 | 2024-03-22 |     60000.00 |
+|        5 |           3 | 2024-04-12 |     25000.00 |
+|        6 |           4 | 2024-05-14 |     70000.00 |
+|        7 |           5 | 2024-05-20 |     30000.00 |
+|        8 |           6 | 2024-06-10 |     55000.00 |
+|        9 |           3 | 2024-06-15 |     45000.00 |
+|       10 |           2 | 2024-07-05 |     80000.00 |
++----------+-------------+------------+--------------+
+10 rows in set (0.00 sec)
+
+mysql> select * from sales;
++---------+------------+------------+-----------+
+| sale_id | product_id | sale_date  | amount    |
++---------+------------+------------+-----------+
+|       1 |          1 | 2024-01-10 | 120000.00 |
+|       2 |          1 | 2024-02-05 | 110000.00 |
+|       3 |          3 | 2024-03-12 | 150000.00 |
+|       4 |          4 | 2024-03-15 |  85000.00 |
+|       5 |          5 | 2024-04-18 |  78000.00 |
+|       6 |          6 | 2024-04-20 |  70000.00 |
+|       7 |          7 | 2024-05-05 |  12000.00 |
+|       8 |          8 | 2024-05-10 |   2500.00 |
+|       9 |          9 | 2024-06-02 | 110000.00 |
+|      10 |         10 | 2024-07-07 |  40000.00 |
+|      11 |          1 | 2024-07-20 | 130000.00 |
+|      12 |          3 | 2024-08-10 | 155000.00 |
+|      13 |          5 | 2024-08-20 |  80000.00 |
+|      14 |          2 | 2024-09-01 |  95000.00 |
++---------+------------+------------+-----------+
+14 rows in set (0.00 sec)
+
+mysql> select * from students;
++------------+---------------+-----------+
+| student_id | student_name  | course_id |
++------------+---------------+-----------+
+|          1 | Amit Kumar    |       101 |
+|          2 | Anjali Patel  |       102 |
+|          3 | Rahul Singh   |       101 |
+|          4 | Pooja Das     |       103 |
+|          5 | Aarti Jain    |       101 |
+|          6 | Tina Roy      |       102 |
+|          7 | Rohan Mehta   |       103 |
+|          8 | Suman Sharma  |       101 |
+|          9 | Neha Kapoor   |       102 |
+|         10 | Kiran Das     |       104 |
+|         11 | Ravi Kumar    |       101 |
+|         12 | Manoj Patel   |       103 |
+|         13 | Sneha Agarwal |       104 |
+|         14 | Deepak Joshi  |       103 |
+|         15 | Aakash Sharma |       102 |
+|         16 | Priya Nair    |       103 |
+|         17 | Ajay Gupta    |       104 |
+|         18 | Ritu Verma    |       104 |
+|         19 | Nisha Singh   |       101 |
+|         20 | Tanuja Patel  |       101 |
++------------+---------------+-----------+
+20 rows in set (0.00 sec)
+
+mysql> SELECT customerName
+    -> FROM Customers
+    -> ORDER BY customerName ASC;
++--------------+
+| customerName |
++--------------+
+| Amit Sharma  |
+| Kiran Das    |
+| Neha Patel   |
+| Rajesh Kumar |
+| Rohit Singh  |
+| Sonal Mehta  |
++--------------+
+6 rows in set (0.00 sec)
+
+mysql> SELECT product_name, price
+    -> FROM Products
+    -> ORDER BY price DESC
+    -> LIMIT 10;
++-----------------+-----------+
+| product_name    | price     |
++-----------------+-----------+
+| MacBook Pro     | 150000.00 |
+| iPhone Pro      | 120000.00 |
+| Asus ProArt     | 110000.00 |
+| Samsung Galaxy  |  95000.00 |
+| Dell Inspiron   |  85000.00 |
+| HP ProBook      |  78000.00 |
+| Lenovo ThinkPad |  70000.00 |
+| Apple Watch     |  40000.00 |
+| Sony Headphones |  12000.00 |
+| Logitech Mouse  |   2500.00 |
++-----------------+-----------+
+10 rows in set (0.00 sec)
+
+mysql> SELECT MAX(salary) AS second_highest_salary
+    -> FROM Employees
+    -> WHERE salary < (SELECT MAX(salary) FROM Employees);
++-----------------------+
+| second_highest_salary |
++-----------------------+
+|              90000.00 |
++-----------------------+
+1 row in set (0.00 sec)
+
+mysql> SELECT city, COUNT(*) AS total_customers
+    -> FROM Customers
+    -> GROUP BY city;
++---------+-----------------+
+| city    | total_customers |
++---------+-----------------+
+| Delhi   |               2 |
+| Mumbai  |               1 |
+| Kolkata |               1 |
+| Chennai |               1 |
+| Pune    |               1 |
++---------+-----------------+
+5 rows in set (0.00 sec)
+
+mysql> SELECT department_id, SUM(salary) AS total_salary
+    -> FROM Employees
+    -> GROUP BY department_id
+    -> HAVING SUM(salary) > 200000;
+Empty set (0.00 sec)
+
+mysql> SELECT
+    ->     SUBSTRING(customerName, 1, 3) AS first_three_letters,
+    ->     RIGHT(phone_number, 4) AS last_four_digits
+    -> FROM Customers;
++---------------------+------------------+
+| first_three_letters | last_four_digits |
++---------------------+------------------+
+| Ami                 | 3210             |
+| Neh                 | 6789             |
+| Roh                 | 5678             |
+| Kir                 | 2233             |
+| Son                 | 1234             |
+| Raj                 | 4567             |
++---------------------+------------------+
+6 rows in set (0.00 sec)
+
+mysql> SELECT *
+    -> FROM Products
+    -> WHERE product_name LIKE '%Pro%';
++------------+--------------+----------+-----------+
+| product_id | product_name | category | price     |
++------------+--------------+----------+-----------+
+|          1 | iPhone Pro   | Mobile   | 120000.00 |
+|          3 | MacBook Pro  | Laptop   | 150000.00 |
+|          5 | HP ProBook   | Laptop   |  78000.00 |
+|          9 | Asus ProArt  | Laptop   | 110000.00 |
++------------+--------------+----------+-----------+
+4 rows in set (0.00 sec)
+
+mysql> SELECT course_id, COUNT(*) AS total_students
+    -> FROM Students
+    -> GROUP BY course_id
+    -> HAVING COUNT(*) >= 30;
+Empty set (0.00 sec)
+
+mysql> SELECT MONTH(order_date) AS month_number, COUNT(*) AS total_orders
+    -> FROM Orders
+    -> GROUP BY MONTH(order_date);
++--------------+--------------+
+| month_number | total_orders |
++--------------+--------------+
+|            1 |            1 |
+|            2 |            1 |
+|            3 |            2 |
+|            4 |            1 |
+|            5 |            2 |
+|            6 |            2 |
+|            7 |            1 |
++--------------+--------------+
+7 rows in set (0.00 sec)
+
+mysql> SELECT department_id,
+    ->        MAX(salary) AS highest_salary,
+    ->        MIN(salary) AS lowest_salary
+    -> FROM Employees
+    -> GROUP BY department_id;
++---------------+----------------+---------------+
+| department_id | highest_salary | lowest_salary |
++---------------+----------------+---------------+
+|             1 |       75000.00 |      65000.00 |
+|             2 |       90000.00 |      50000.00 |
+|             3 |      120000.00 |      70000.00 |
++---------------+----------------+---------------+
+3 rows in set (0.00 sec)
+
+mysql> SELECT SUBSTRING('Database', 1, 4);
++-----------------------------+
+| SUBSTRING('Database', 1, 4) |
++-----------------------------+
+| Data                        |
++-----------------------------+
+1 row in set (0.00 sec)
+
+mysql> SELECT ROUND(15.678, 2);
++------------------+
+| ROUND(15.678, 2) |
++------------------+
+|            15.68 |
++------------------+
+1 row in set (0.00 sec)
+
+mysql> SELECT c.customer_id,
+    ->        c.customer_name,
+    ->        AVG(o.total_amount) AS avg_order_value
+    -> FROM Orders o
+    -> JOIN Customers c ON o.customer_id = c.customer_id
+    -> GROUP BY c.customer_id, c.customer_name
+    -> HAVING COUNT(o.order_id) > 2;
+ERROR 1054 (42S22): Unknown column 'c.customer_name' in 'field list'
+mysql> SELECT p.product_id,
+    ->        p.product_name,
+    ->        COUNT(s.sale_id) AS sales_count
+    -> FROM Products p
+    -> JOIN Sales s ON p.product_id = s.product_id
+    -> GROUP BY p.product_id, p.product_name
+    -> HAVING COUNT(s.sale_id) > 50;
+Empty set (0.00 sec)
+
+mysql>
+
+
+

@@ -1,0 +1,131 @@
+SQL DML ASSIGNMENT NO 3 EMPLOYEES AND DEPARTMENT 
+
++--------------------+
+| Database           |
++--------------------+
+| college            |
+| cscorner           |
+| information_schema |
+| julybatch          |
+| library            |
+| mysql              |
+| performance_schema |
+| student            |
+| students           |
+| sys                |
++--------------------+
+10 rows in set (0.00 sec)
+
+mysql> use students;
+Database changed
+mysql> show tables;
++--------------------+
+| Tables_in_students |
++--------------------+
+| stud1              |
+| students           |
++--------------------+
+2 rows in set (0.00 sec)
+
+mysql> Create table  Employee(
+    -> Employee_ID INT PRIMARY KEY,
+    -> First_Name VARCHAR(50),
+    -> Last_Name VARCHAR(50),
+    -> Email VARCHAR(100),
+    -> Phone_Number VARCHAR(15),
+    -> Hire_Date DATE,
+    -> Job_ID VARCHAR (10),
+    -> Salary Decimal(10,2),
+    -> Commission_PCT DECIMAL(5,2),
+    -> Manager_ID INT ,
+    -> Department_ID INT);
+Query OK, 0 rows affected (0.07 sec)
+
+INSERT INTO employee
+    -> (EMPLOYEE_ID, FIRST_NAME, LAST_NAME, EMAIL, PHONE_NUMBER, HIRE_DATE, JOB_ID, SALARY, COMMISSION_PCT, MANAGER_ID, DEPARTMENT_ID)
+    -> VALUES
+    -> (100, 'Steven', 'King', 'SKING', '515.123.4567', '1987-06-17', 'AD_PRES', 24000.00, 0.00, 200, 10),
+    -> (101, 'Neena', 'Kochhar', 'NKOCHHAR', '515.123.4568', '1987-06-18', 'AD_VP', 17000.00, 0.00, 200, 10),
+    -> (102, 'Lex', 'De Haan', 'LDEHAAN', '515.123.4569', '1987-06-19', 'AD_VP', 17000.00, 0.00, 200, 10),
+    -> (103, 'Alexander', 'Hunold', 'AHUNOLD', '590.423.4567', '1987-06-20', 'IT_PROG', 9000.00, 0.00, 103, 60),
+    -> (104, 'Bruce', 'Ernst', 'BERNST', '590.423.4568', '1987-06-21', 'IT_PROG', 6000.00, 0.00, 103, 60),
+    -> (105, 'David', 'Austin', 'DAUSTIN', '590.423.4569', '1987-06-22', 'IT_PROG', 4800.00, 0.00, 103, 60),
+    -> (106, 'Valli', 'Pataballa', 'VPATABAL', '590.423.4560', '1987-06-23', 'IT_PROG', 4800.00, 0.00, 103, 60),
+    -> (107, 'Diana', 'Lorentz', 'DLORENTZ', '590.423.5567', '1987-06-24', 'IT_PROG', 4200.00, 0.00, 114, 30),
+    -> (108, 'Nancy', 'Greenberg', 'NGREENBE', '515.124.4569', '1987-06-25', 'SA_MAN', 12000.00, 0.00, 145, 80),
+    -> (109, 'Daniel', 'Faviet', 'DFAVIET', '515.124.4169', '1987-06-26', 'SA_MAN', 9000.00, 0.00, 145, 80);
+Query OK, 10 rows affected (0.01 sec)
+Records: 10  Duplicates: 0  Warnings: 0
+
+mysql> CREATE TABLE department (
+    ->   DEPARTMENT_ID INT PRIMARY KEY,
+    ->   DEPARTMENT_NAME VARCHAR(50)
+    -> );
+Query OK, 0 rows affected (0.03 sec)
+
+l> INSERT INTO Employee
+    -> (EMPLOYEE_ID, FIRST_NAME, LAST_NAME, EMAIL, PHONE_NUMBER, HIRE_DATE, JOB_ID, SALARY, COMMISSION_PCT, MANAGER_ID, DEPARTMENT_ID)
+    -> VALUES
+    -> (110, 'SAKSHI', 'King', 'SKING', '515.123.4567', '1987-06-17', 'AD_PRES', 24000.00, 0.00, 200, 10);
+Query OK, 1 row affected (0.04 sec)
+
+mysql> Insert into Employee
+    -> (EMPLOYEE_ID, FIRST_NAME, LAST_NAME, EMAIL, PHONE_NUMBER, HIRE_DATE, JOB_ID, SALARY, COMMISSION_PCT, MANAGER_ID, DEPARTMENT_ID)
+    -> VALUES
+    -> (111, 'Neena', 'Kochhar', 'NKOCHHAR', '515.123.4568', '1987-06-18', 'AD_VP', 17000.00, 0.00, 200, 10),
+    -> (112, 'Lex', 'De Haan', 'LDEHAAN', '515.123.4569', '1987-06-19', 'AD_VP', 17000.00, 0.00, 200, 10),
+    -> (113, 'Alexander', 'Hunold', 'AHUNOLD', '590.423.4567', '1987-06-20', 'IT_PROG', 9000.00, 0.00, 103, 60);
+Query OK, 3 rows affected (0.01 sec)
+Records: 3  Duplicates: 0  Warnings: 0
+
+
+JOB TABLE
+mysql> CREATE TABLE jobs (
+    ->   JOB_ID VARCHAR(20) PRIMARY KEY,
+    ->   JOB_TITLE VARCHAR(50) NOT NULL,
+    ->   MIN_SALARY DECIMAL(10,2),
+    ->   MAX_SALARY DECIMAL(10,2)
+    -> );
+Query OK, 0 rows affected (0.03 sec)
+
+mysql> INSERT INTO jobs (JOB_ID, JOB_TITLE, MIN_SALARY, MAX_SALARY)
+    -> VALUES
+    -> ('AD_PRES', 'President', 20000.00, 40000.00),
+    -> ('AD_VP', 'Vice President', 15000.00, 30000.00),
+    -> ('IT_PROG', 'Programmer', 4000.00, 10000.00),
+    -> ('SA_MAN', 'Sales Manager', 9000.00, 15000.00);
+Query OK, 4 rows affected (0.01 sec)
+Records: 4  Duplicates: 0  Warnings: 0
+
+mysql>ALTER TABLE jobs ADD CONSTRAINT UNIQUE (job_id);
+Query OK, 0 rows affected (0.03 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> UPDATE Employee
+    -> SET SALARY = SALARY * 1.10;
+Query OK, 14 rows affected (0.01 sec)
+Rows matched: 14  Changed: 14  Warnings: 0
+
+mysql> Update Employee
+    -> SET EMAIL = 'not available'
+    -> WHERE DEPARTMENT_ID = 80 AND COMMISSION_PCT < 0.20;
+Query OK, 2 rows affected (0.01 sec)
+Rows matched: 2  Changed: 2  Warnings: 0
+
+mysql> Update Employee
+    -> SET EMAIL = 'not available'
+    -> WHERE DEPARTMENT_ID = (
+    ->     SELECT DEPARTMENT_ID
+    ->     FROM Department
+    ->     WHERE DEPARTMENT_NAME = 'Purchasing'
+    -> );
+Query OK, 0 rows affected (0.00 sec)
+Rows matched: 0  Changed: 0  Warnings: 0
+
+mysql> Update Employee Set EMAIL = 'not available',
+    -> COMMISSION_PCT =0.10;
+Query OK, 14 rows affected (0.01 sec)
+Rows matched: 14  Changed: 14  Warnings: 0
+
+mysql>
+

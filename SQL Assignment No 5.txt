@@ -1,0 +1,2408 @@
+mysql> CREATE DATABASE LibraryDB;
+Query OK, 1 row affected (0.01 sec)
+
+mysql> USE LibraryDB;
+Database changed
+mysql> show databases;
++---------------------+
+| Database            |
++---------------------+
+| airline_reservation |
+| college             |
+| company_db          |
+| companydb           |
+| cscorner            |
+| information_schema  |
+| julybatch           |
+| library             |
+| librarydb           |
+| mysql               |
+| performance_schema  |
+| setb_db             |
+| student             |
+| students            |
+| sys                 |
++---------------------+
+15 rows in set (0.00 sec)
+
+mysql> use LibraryDB;
+Database changed
+mysql> CREATE TABLE Book (
+    ->     book_no INT PRIMARY KEY,
+    ->     book_name VARCHAR(50),
+    ->     author VARCHAR(50),
+    ->     category VARCHAR(30),
+    ->     price INT
+    -> );
+Query OK, 0 rows affected (0.05 sec)
+
+mysql> INSERT INTO Book VALUES
+    -> (101, 'SQL Fundamentals', 'Loni', 'Database', 550),
+    -> (102, 'Oracle PL SQL', 'Scott Urman', 'Database', 650),
+    -> (103, 'DBMS Concepts', 'Navathe', 'Database', 700),
+    -> (104, 'Science Today', 'Patel', 'Science', 400),
+    -> (105, 'Management Basics', 'Ravi', 'Management', 500),
+    -> (106, 'Modern Physics', 'Loni', 'Science', 580),
+    -> (107, 'Fiction World', 'Sanya', 'Fiction', 300),
+    -> (108, 'Advanced SQL', 'Loni', 'Database', 800),
+    -> (109, 'Business Studies', 'Tanya', 'Management', 750),
+    -> (110, 'Story Book', 'Sanya', 'Fiction', 250);
+Query OK, 10 rows affected (0.01 sec)
+Records: 10  Duplicates: 0  Warnings: 0
+
+mysql> CREATE TABLE Member (
+    ->     member_id INT PRIMARY KEY,
+    ->     member_name VARCHAR(50),
+    ->     member_type VARCHAR(20),
+    ->     acc_open_date DATE,
+    ->     max_books_allowed INT,
+    ->     membership_fees INT,
+    ->     penalty_amount INT
+    -> );
+Query OK, 0 rows affected (0.03 sec)
+
+mysql> INSERT INTO Member VALUES
+    -> (101, 'Richa Sharma', 'Regular', '2006-02-10', 3, 500, 20),
+    -> (102, 'Garima Sen', 'Lifetime', '2006-05-12', 10, 1000, 80),
+    -> (103, 'Mayuri Patil', 'Regular', '2006-12-05', 3, 500, 0),
+    -> (104, 'Rahul Mehta', 'Regular', '2005-07-11', 3, 500, 10),
+    -> (105, 'Aisha Khan', 'Lifetime', '2006-01-20', 10, 1000, 0),
+    -> (106, 'Ravi Kumar', 'Regular', '2006-03-15', 3, 500, 15),
+    -> (107, 'Tina Desai', 'Regular', '2006-06-28', 3, 500, 5),
+    -> (108, 'Anjali Rao', 'Lifetime', '2007-02-01', 10, 1000, 0);
+Query OK, 8 rows affected (0.01 sec)
+Records: 8  Duplicates: 0  Warnings: 0
+
+mysql> CREATE TABLE Lib_Issue (
+    ->     lib_issue_id INT PRIMARY KEY,
+    ->     book_no INT,
+    ->     member_id INT,
+    ->     issue_date DATE,
+    ->     return_date DATE,
+    ->     FOREIGN KEY (book_no) REFERENCES Book(book_no),
+    ->     FOREIGN KEY (member_id) REFERENCES Member(member_id)
+    -> );
+Query OK, 0 rows affected (0.09 sec)
+
+mysql> INSERT INTO Lib_Issue VALUES
+    -> (7001, 101, 101, '2006-12-01', '2006-12-20'),
+    -> (7002, 102, 102, '2006-07-05', NULL),
+    -> (7003, 103, 103, '2006-12-10', NULL),
+    -> (7004, 104, 104, '2006-08-15', '2006-09-10'),
+    -> (7005, 105, 105, '2006-02-20', NULL),
+    -> (7006, 106, 106, '2006-04-01', NULL),
+    -> (7007, 108, 102, '2006-12-18', '2007-01-10'),
+    -> (7008, 101, 107, '2006-06-10', '2006-07-01'),
+    -> (7009, 102, 101, '2006-11-01', '2006-11-20'),
+    -> (7010, 109, 108, '2006-12-25', NULL);
+Query OK, 10 rows affected (0.01 sec)
+Records: 10  Duplicates: 0  Warnings: 0
+
+mysql> select * from Book;
++---------+-------------------+-------------+------------+-------+
+| book_no | book_name         | author      | category   | price |
++---------+-------------------+-------------+------------+-------+
+|     101 | SQL Fundamentals  | Loni        | Database   |   550 |
+|     102 | Oracle PL SQL     | Scott Urman | Database   |   650 |
+|     103 | DBMS Concepts     | Navathe     | Database   |   700 |
+|     104 | Science Today     | Patel       | Science    |   400 |
+|     105 | Management Basics | Ravi        | Management |   500 |
+|     106 | Modern Physics    | Loni        | Science    |   580 |
+|     107 | Fiction World     | Sanya       | Fiction    |   300 |
+|     108 | Advanced SQL      | Loni        | Database   |   800 |
+|     109 | Business Studies  | Tanya       | Management |   750 |
+|     110 | Story Book        | Sanya       | Fiction    |   250 |
++---------+-------------------+-------------+------------+-------+
+10 rows in set (0.00 sec)
+
+mysql> select * from Member;
++-----------+--------------+-------------+---------------+-------------------+-----------------+----------------+
+| member_id | member_name  | member_type | acc_open_date | max_books_allowed | membership_fees | penalty_amount |
++-----------+--------------+-------------+---------------+-------------------+-----------------+----------------+
+|       101 | Richa Sharma | Regular     | 2006-02-10    |                 3 |             500 |             20 |
+|       102 | Garima Sen   | Lifetime    | 2006-05-12    |                10 |            1000 |             80 |
+|       103 | Mayuri Patil | Regular     | 2006-12-05    |                 3 |             500 |              0 |
+|       104 | Rahul Mehta  | Regular     | 2005-07-11    |                 3 |             500 |             10 |
+|       105 | Aisha Khan   | Lifetime    | 2006-01-20    |                10 |            1000 |              0 |
+|       106 | Ravi Kumar   | Regular     | 2006-03-15    |                 3 |             500 |             15 |
+|       107 | Tina Desai   | Regular     | 2006-06-28    |                 3 |             500 |              5 |
+|       108 | Anjali Rao   | Lifetime    | 2007-02-01    |                10 |            1000 |              0 |
++-----------+--------------+-------------+---------------+-------------------+-----------------+----------------+
+8 rows in set (0.00 sec)
+
+
+mysql> select * from Lib_Issue;
++--------------+---------+-----------+------------+-------------+
+| lib_issue_id | book_no | member_id | issue_date | return_date |
++--------------+---------+-----------+------------+-------------+
+|         7001 |     101 |       101 | 2006-12-01 | 2006-12-20  |
+|         7002 |     102 |       102 | 2006-07-05 | NULL        |
+|         7003 |     103 |       103 | 2006-12-10 | NULL        |
+|         7004 |     104 |       104 | 2006-08-15 | 2006-09-10  |
+|         7005 |     105 |       105 | 2006-02-20 | NULL        |
+|         7006 |     106 |       106 | 2006-04-01 | NULL        |
+|         7007 |     108 |       102 | 2006-12-18 | 2007-01-10  |
+|         7008 |     101 |       107 | 2006-06-10 | 2006-07-01  |
+|         7009 |     102 |       101 | 2006-11-01 | 2006-11-20  |
+|         7010 |     109 |       108 | 2006-12-25 | NULL        |
++--------------+---------+-----------+------------+-------------+
+10 rows in set (0.00 sec)
+
+mysql>mysql> SELECT * FROM Book
+    -> WHERE author='Loni' AND price < 600;
++---------+------------------+--------+----------+-------+
+| book_no | book_name        | author | category | price |
++---------+------------------+--------+----------+-------+
+|     101 | SQL Fundamentals | Loni   | Database |   550 |
+|     106 | Modern Physics   | Loni   | Science  |   580 |
++---------+------------------+--------+----------+-------+
+2 rows in set (0.00 sec)
+
+mysql> SELECT * FROM Lib_Issue
+    -> WHERE return_date IS NULL;
++--------------+---------+-----------+------------+-------------+
+| lib_issue_id | book_no | member_id | issue_date | return_date |
++--------------+---------+-----------+------------+-------------+
+|         7002 |     102 |       102 | 2006-07-05 | NULL        |
+|         7003 |     103 |       103 | 2006-12-10 | NULL        |
+|         7005 |     105 |       105 | 2006-02-20 | NULL        |
+|         7006 |     106 |       106 | 2006-04-01 | NULL        |
+|         7010 |     109 |       108 | 2006-12-25 | NULL        |
++--------------+---------+-----------+------------+-------------+
+5 rows in set (0.00 sec)
+
+mysql> UPDATE Lib_Issue
+    -> SET return_date = '2006-12-31'
+    -> WHERE return_date IS NULL
+    -> AND lib_issue_id NOT IN (7005,7006);
+Query OK, 3 rows affected (0.01 sec)
+Rows matched: 3  Changed: 3  Warnings: 0
+
+mysql> SELECT *
+    -> FROM Lib_Issue
+    -> WHERE return_date IS NULL
+    ->       OR (return_date - issue_date) > 30;
++--------------+---------+-----------+------------+-------------+
+| lib_issue_id | book_no | member_id | issue_date | return_date |
++--------------+---------+-----------+------------+-------------+
+|         7002 |     102 |       102 | 2006-07-05 | 2006-12-31  |
+|         7004 |     104 |       104 | 2006-08-15 | 2006-09-10  |
+|         7005 |     105 |       105 | 2006-02-20 | NULL        |
+|         7006 |     106 |       106 | 2006-04-01 | NULL        |
+|         7007 |     108 |       102 | 2006-12-18 | 2007-01-10  |
+|         7008 |     101 |       107 | 2006-06-10 | 2006-07-01  |
++--------------+---------+-----------+------------+-------------+
+6 rows in set (0.01 sec)
+
+mysql> SELECT *
+    -> FROM Book
+    -> WHERE price BETWEEN 500 AND 750
+    -> AND category = 'Database';
++---------+------------------+-------------+----------+-------+
+| book_no | book_name        | author      | category | price |
++---------+------------------+-------------+----------+-------+
+|     101 | SQL Fundamentals | Loni        | Database |   550 |
+|     102 | Oracle PL SQL    | Scott Urman | Database |   650 |
+|     103 | DBMS Concepts    | Navathe     | Database |   700 |
++---------+------------------+-------------+----------+-------+
+3 rows in set (0.00 sec)
+
+mysql> SELECT * FROM Book
+    -> WHERE category IN ('Science','Database','Fiction','Management');
++---------+-------------------+-------------+------------+-------+
+| book_no | book_name         | author      | category   | price |
++---------+-------------------+-------------+------------+-------+
+|     101 | SQL Fundamentals  | Loni        | Database   |   550 |
+|     102 | Oracle PL SQL     | Scott Urman | Database   |   650 |
+|     103 | DBMS Concepts     | Navathe     | Database   |   700 |
+|     104 | Science Today     | Patel       | Science    |   400 |
+|     105 | Management Basics | Ravi        | Management |   500 |
+|     106 | Modern Physics    | Loni        | Science    |   580 |
+|     107 | Fiction World     | Sanya       | Fiction    |   300 |
+|     108 | Advanced SQL      | Loni        | Database   |   800 |
+|     109 | Business Studies  | Tanya       | Management |   750 |
+|     110 | Story Book        | Sanya       | Fiction    |   250 |
++---------+-------------------+-------------+------------+-------+
+10 rows in set (0.00 sec)
+
+mysql> SELECT * FROM Member
+    -> ORDER BY penalty_amount DESC;
++-----------+--------------+-------------+---------------+-------------------+-----------------+----------------+
+| member_id | member_name  | member_type | acc_open_date | max_books_allowed | membership_fees | penalty_amount |
++-----------+--------------+-------------+---------------+-------------------+-----------------+----------------+
+|       102 | Garima Sen   | Lifetime    | 2006-05-12    |                10 |            1000 |             80 |
+|       101 | Richa Sharma | Regular     | 2006-02-10    |                 3 |             500 |             20 |
+|       106 | Ravi Kumar   | Regular     | 2006-03-15    |                 3 |             500 |             15 |
+|       104 | Rahul Mehta  | Regular     | 2005-07-11    |                 3 |             500 |             10 |
+|       107 | Tina Desai   | Regular     | 2006-06-28    |                 3 |             500 |              5 |
+|       103 | Mayuri Patil | Regular     | 2006-12-05    |                 3 |             500 |              0 |
+|       105 | Aisha Khan   | Lifetime    | 2006-01-20    |                10 |            1000 |              0 |
+|       108 | Anjali Rao   | Lifetime    | 2007-02-01    |                10 |            1000 |              0 |
++-----------+--------------+-------------+---------------+-------------------+-----------------+----------------+
+8 rows in set (0.00 sec)
+
+mysql> UPDATE Book
+    -> SET price = 300, category = 'RDBMS'
+    -> WHERE book_no = 103;
+Query OK, 1 row affected (0.15 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+mysql> SELECT *
+    -> FROM Book
+    -> ORDER BY category ASC, price DESC;
++---------+-------------------+-------------+------------+-------+
+| book_no | book_name         | author      | category   | price |
++---------+-------------------+-------------+------------+-------+
+|     108 | Advanced SQL      | Loni        | Database   |   800 |
+|     102 | Oracle PL SQL     | Scott Urman | Database   |   650 |
+|     101 | SQL Fundamentals  | Loni        | Database   |   550 |
+|     107 | Fiction World     | Sanya       | Fiction    |   300 |
+|     110 | Story Book        | Sanya       | Fiction    |   250 |
+|     109 | Business Studies  | Tanya       | Management |   750 |
+|     105 | Management Basics | Ravi        | Management |   500 |
+|     103 | DBMS Concepts     | Navathe     | RDBMS      |   300 |
+|     106 | Modern Physics    | Loni        | Science    |   580 |
+|     104 | Science Today     | Patel       | Science    |   400 |
++---------+-------------------+-------------+------------+-------+
+10 rows in set (0.00 sec)
+
+mysql> SELECT *
+    -> FROM Book
+    -> WHERE book_name LIKE '%SQL%';
++---------+------------------+-------------+----------+-------+
+| book_no | book_name        | author      | category | price |
++---------+------------------+-------------+----------+-------+
+|     101 | SQL Fundamentals | Loni        | Database |   550 |
+|     102 | Oracle PL SQL    | Scott Urman | Database |   650 |
+|     108 | Advanced SQL     | Loni        | Database |   800 |
++---------+------------------+-------------+----------+-------+
+3 rows in set (0.01 sec)
+
+mysql>
+mysql> SELECT lib_issue_id, issue_date, return_date,
+    ->        (COALESCE(return_date, CURRENT_DATE) - issue_date) AS no_of_days
+    -> FROM Lib_Issue;
++--------------+------------+-------------+------------+
+| lib_issue_id | issue_date | return_date | no_of_days |
++--------------+------------+-------------+------------+
+|         7001 | 2006-12-01 | 2006-12-20  |         19 |
+|         7002 | 2006-07-05 | 2006-12-31  |        526 |
+|         7003 | 2006-12-10 | 2006-12-31  |         21 |
+|         7004 | 2006-08-15 | 2006-09-10  |         95 |
+|         7005 | 2006-02-20 | NULL        |     190981 |
+|         7006 | 2006-04-01 | NULL        |     190800 |
+|         7007 | 2006-12-18 | 2007-01-10  |       8892 |
+|         7008 | 2006-06-10 | 2006-07-01  |         91 |
+|         7009 | 2006-11-01 | 2006-11-20  |         19 |
+|         7010 | 2006-12-25 | 2006-12-31  |          6 |
++--------------+------------+-------------+------------+
+10 rows in set (0.01 sec)
+
+mysql> SELECT *
+    -> FROM Member
+    -> ORDER BY acc_open_date ASC;
++-----------+--------------+-------------+---------------+-------------------+-----------------+----------------+
+| member_id | member_name  | member_type | acc_open_date | max_books_allowed | membership_fees | penalty_amount |
++-----------+--------------+-------------+---------------+-------------------+-----------------+----------------+
+|       104 | Rahul Mehta  | Regular     | 2005-07-11    |                 3 |             500 |             10 |
+|       105 | Aisha Khan   | Lifetime    | 2006-01-20    |                10 |            1000 |              0 |
+|       101 | Richa Sharma | Regular     | 2006-02-10    |                 3 |             500 |             20 |
+|       106 | Ravi Kumar   | Regular     | 2006-03-15    |                 3 |             500 |             15 |
+|       102 | Garima Sen   | Lifetime    | 2006-05-12    |                10 |            1000 |             80 |
+|       107 | Tina Desai   | Regular     | 2006-06-28    |                 3 |             500 |              5 |
+|       103 | Mayuri Patil | Regular     | 2006-12-05    |                 3 |             500 |              0 |
+|       108 | Anjali Rao   | Lifetime    | 2007-02-01    |                10 |            1000 |              0 |
++-----------+--------------+-------------+---------------+-------------------+-----------------+----------------+
+8 rows in set (0.00 sec)
+
+mysql> SELECT COUNT(*)
+    -> FROM Lib_Issue
+    -> WHERE member_id = 101;
++----------+
+| COUNT(*) |
++----------+
+|        2 |
++----------+
+1 row in set (0.01 sec)
+
+mysql> SELECT SUM(penalty_amount)
+    -> FROM Member;
++---------------------+
+| SUM(penalty_amount) |
++---------------------+
+|                 130 |
++---------------------+
+1 row in set (0.00 sec)
+
+mysql> SELECT COUNT(*) FROM Member;
++----------+
+| COUNT(*) |
++----------+
+|        8 |
++----------+
+1 row in set (0.01 sec)
+
+mysql> SELECT COUNT(*) FROM Lib_Issue;
++----------+
+| COUNT(*) |
++----------+
+|       10 |
++----------+
+1 row in set (0.00 sec)
+
+mysql> SELECT AVG(membership_fees)
+    -> FROM Member;
++----------------------+
+| AVG(membership_fees) |
++----------------------+
+|             687.5000 |
++----------------------+
+1 row in set (0.01 sec)
+
+mysql> SELECT category, COUNT(*)
+    -> FROM Book
+    -> GROUP BY category;
++------------+----------+
+| category   | COUNT(*) |
++------------+----------+
+| Database   |        3 |
+| RDBMS      |        1 |
+| Science    |        2 |
+| Management |        2 |
+| Fiction    |        2 |
++------------+----------+
+5 rows in set (0.00 sec)
+
+mysql> SELECT book_no, COUNT(*) AS issue_count
+    -> FROM Lib_Issue
+    -> GROUP BY book_no
+    -> ORDER BY issue_count DESC;
++---------+-------------+
+| book_no | issue_count |
++---------+-------------+
+|     101 |           2 |
+|     102 |           2 |
+|     103 |           1 |
+|     104 |           1 |
+|     105 |           1 |
+|     106 |           1 |
+|     108 |           1 |
+|     109 |           1 |
++---------+-------------+
+8 rows in set (0.00 sec)
+
+mysql> SELECT MAX(penalty_amount), MIN(penalty_amount),
+    ->        SUM(penalty_amount), AVG(penalty_amount)
+    -> FROM Member;
++---------------------+---------------------+---------------------+---------------------+
+| MAX(penalty_amount) | MIN(penalty_amount) | SUM(penalty_amount) | AVG(penalty_amount) |
++---------------------+---------------------+---------------------+---------------------+
+|                  80 |                   0 |                 130 |             16.2500 |
++---------------------+---------------------+---------------------+---------------------+
+1 row in set (0.00 sec)
+
+mysql>
+mysql> SELECT book_no
+    -> FROM Book
+    -> WHERE book_no NOT IN (SELECT book_no FROM Lib_Issue);
++---------+
+| book_no |
++---------+
+|     107 |
+|     110 |
++---------+
+2 rows in set (0.00 sec)
+
+mysql> SELECT DISTINCT member_id
+    -> FROM Member
+    -> WHERE member_id IN (SELECT member_id FROM Lib_Issue);
++-----------+
+| member_id |
++-----------+
+|       101 |
+|       102 |
+|       103 |
+|       104 |
+|       105 |
+|       106 |
+|       107 |
+|       108 |
++-----------+
+8 rows in set (0.00 sec)
+
+mysql> SELECT member_id, COUNT(*) AS total
+    -> FROM Lib_Issue
+    -> GROUP BY member_id
+    -> ORDER BY total DESC;   -- pick top 1 and last 1
++-----------+-------+
+| member_id | total |
++-----------+-------+
+|       101 |     2 |
+|       102 |     2 |
+|       103 |     1 |
+|       104 |     1 |
+|       105 |     1 |
+|       106 |     1 |
+|       107 |     1 |
+|       108 |     1 |
++-----------+-------+
+8 rows in set (0.00 sec)
+
+mysql> SELECT MONTHNAME(issue_date)
+    -> FROM Lib_Issue;
++-----------------------+
+| MONTHNAME(issue_date) |
++-----------------------+
+| December              |
+| July                  |
+| December              |
+| August                |
+| February              |
+| April                 |
+| December              |
+| June                  |
+| November              |
+| December              |
++-----------------------+
+10 rows in set (0.00 sec)
+
+mysql> SELECT member_id, COUNT(*) AS total_issued
+    -> FROM Lib_Issue
+    -> GROUP BY member_id
+    -> ORDER BY total_issued DESC
+    -> LIMIT 1;
++-----------+--------------+
+| member_id | total_issued |
++-----------+--------------+
+|       101 |            2 |
++-----------+--------------+
+1 row in set (0.00 sec)
+
+mysql> SELECT member_id, COUNT(*) AS total_issued
+    -> FROM Lib_Issue
+    -> GROUP BY member_id
+    -> ORDER BY total_issued ASC
+    -> LIMIT 1;
++-----------+--------------+
+| member_id | total_issued |
++-----------+--------------+
+|       108 |            1 |
++-----------+--------------+
+1 row in set (0.00 sec)
+
+mysql> SELECT *
+    -> FROM Lib_Issue
+    -> WHERE MONTHNAME(issue_date) IN ('December','July');
++--------------+---------+-----------+------------+-------------+
+| lib_issue_id | book_no | member_id | issue_date | return_date |
++--------------+---------+-----------+------------+-------------+
+|         7001 |     101 |       101 | 2006-12-01 | 2006-12-20  |
+|         7002 |     102 |       102 | 2006-07-05 | 2006-12-31  |
+|         7003 |     103 |       103 | 2006-12-10 | 2006-12-31  |
+|         7007 |     108 |       102 | 2006-12-18 | 2007-01-10  |
+|         7010 |     109 |       108 | 2006-12-25 | 2006-12-31  |
++--------------+---------+-----------+------------+-------------+
+5 rows in set (0.00 sec)
+
+mysql> SELECT B.book_no, B.book_name, I.issue_date
+    -> FROM Book B
+    -> JOIN Lib_Issue I USING (book_no)
+    -> WHERE B.category='Database'
+    ->   AND MONTH(I.issue_date)=12;
++---------+------------------+------------+
+| book_no | book_name        | issue_date |
++---------+------------------+------------+
+|     101 | SQL Fundamentals | 2006-12-01 |
+|     108 | Advanced SQL     | 2006-12-18 |
++---------+------------------+------------+
+2 rows in set (0.00 sec)
+
+mysql> SELECT member_id, member_name, max_books_allowed
+    -> FROM Member
+    -> ORDER BY max_books_allowed DESC;
++-----------+--------------+-------------------+
+| member_id | member_name  | max_books_allowed |
++-----------+--------------+-------------------+
+|       102 | Garima Sen   |                10 |
+|       105 | Aisha Khan   |                10 |
+|       108 | Anjali Rao   |                10 |
+|       101 | Richa Sharma |                 3 |
+|       103 | Mayuri Patil |                 3 |
+|       104 | Rahul Mehta  |                 3 |
+|       106 | Ravi Kumar   |                 3 |
+|       107 | Tina Desai   |                 3 |
++-----------+--------------+-------------------+
+8 rows in set (0.00 sec)
+
+mysql> SELECT B.book_no, B.book_name, I.issue_date, I.return_date
+    -> FROM Member M
+    -> JOIN Lib_Issue I USING (member_id)
+    -> JOIN Book B USING (book_no)
+    -> WHERE M.member_name='Richa Sharma';
++---------+------------------+------------+-------------+
+| book_no | book_name        | issue_date | return_date |
++---------+------------------+------------+-------------+
+|     101 | SQL Fundamentals | 2006-12-01 | 2006-12-20  |
+|     102 | Oracle PL SQL    | 2006-11-01 | 2006-11-20  |
++---------+------------------+------------+-------------+
+2 rows in set (0.00 sec)
+
+mysql>mysql> SELECT DISTINCT M.*
+    -> FROM Member M
+    -> JOIN Lib_Issue I USING(member_id)
+    -> JOIN Book B USING(book_no)
+    -> WHERE B.category='Database';
++-----------+--------------+-------------+---------------+-------------------+-----------------+----------------+
+| member_id | member_name  | member_type | acc_open_date | max_books_allowed | membership_fees | penalty_amount |
++-----------+--------------+-------------+---------------+-------------------+-----------------+----------------+
+|       101 | Richa Sharma | Regular     | 2006-02-10    |                 3 |             500 |             20 |
+|       107 | Tina Desai   | Regular     | 2006-06-28    |                 3 |             500 |              5 |
+|       102 | Garima Sen   | Lifetime    | 2006-05-12    |                10 |            1000 |             80 |
++-----------+--------------+-------------+---------------+-------------------+-----------------+----------------+
+3 rows in set (0.00 sec)
+
+mysql> SELECT *
+    -> FROM Book b
+    -> WHERE price = (
+    ->     SELECT MAX(price)
+    ->     FROM Book
+    ->     WHERE category = b.category
+    -> );
++---------+------------------+---------+------------+-------+
+| book_no | book_name        | author  | category   | price |
++---------+------------------+---------+------------+-------+
+|     103 | DBMS Concepts    | Navathe | RDBMS      |   300 |
+|     106 | Modern Physics   | Loni    | Science    |   580 |
+|     107 | Fiction World    | Sanya   | Fiction    |   300 |
+|     108 | Advanced SQL     | Loni    | Database   |   800 |
+|     109 | Business Studies | Tanya   | Management |   750 |
++---------+------------------+---------+------------+-------+
+5 rows in set (0.00 sec)
+
+mysql> SELECT *
+    -> FROM Lib_Issue I
+    -> JOIN Member M USING(member_id)
+    -> WHERE issue_date NOT BETWEEN acc_open_date AND COALESCE(return_date, CURDATE());
++-----------+--------------+---------+------------+-------------+-------------+-------------+---------------+-------------------+-----------------+----------------+
+| member_id | lib_issue_id | book_no | issue_date | return_date | member_name | member_type | acc_open_date | max_books_allowed | membership_fees | penalty_amount |
++-----------+--------------+---------+------------+-------------+-------------+-------------+---------------+-------------------+-----------------+----------------+
+|       107 |         7008 |     101 | 2006-06-10 | 2006-07-01  | Tina Desai  | Regular     | 2006-06-28    |                 3 |             500 |              5 |
+|       108 |         7010 |     109 | 2006-12-25 | 2006-12-31  | Anjali Rao  | Lifetime    | 2007-02-01    |                10 |            1000 |              0 |
++-----------+--------------+---------+------------+-------------+-------------+-------------+---------------+-------------------+-----------------+----------------+
+2 rows in set (0.00 sec)
+
+mysql> SELECT *
+    -> FROM Member
+    -> WHERE member_id NOT IN (SELECT member_id FROM Lib_Issue);
+Empty set (0.00 sec)
+
+mysql> SELECT DISTINCT member_id
+    -> FROM Lib_Issue
+    -> WHERE book_no IN (
+    ->     SELECT book_no
+    ->     FROM Lib_Issue I
+    ->     JOIN Member M USING(member_id)
+    ->     WHERE M.member_name='Garima Sen'
+    -> );
++-----------+
+| member_id |
++-----------+
+|       102 |
+|       101 |
++-----------+
+2 rows in set (0.00 sec)
+
+mysql> SELECT B.book_name, B.price
+    -> FROM Book B
+    -> JOIN Lib_Issue I USING(book_no)
+    -> WHERE return_date IS NULL
+    ->   AND DATEDIFF(CURDATE(), issue_date) > 30;
++-------------------+-------+
+| book_name         | price |
++-------------------+-------+
+| Management Basics |   500 |
+| Modern Physics    |   580 |
++-------------------+-------+
+2 rows in set (0.15 sec)
+
+mysql> SELECT author, COUNT(*) AS total_books
+    -> FROM Book
+    -> GROUP BY author
+    -> HAVING COUNT(*) > 1;
++--------+-------------+
+| author | total_books |
++--------+-------------+
+| Loni   |           3 |
+| Sanya  |           2 |
++--------+-------------+
+2 rows in set (0.00 sec)
+
+mysql> SELECT member_id, member_name
+    -> FROM Member
+    -> WHERE member_id = (
+    ->     SELECT member_id
+    ->     FROM Lib_Issue
+    ->     GROUP BY member_id
+    ->     ORDER BY COUNT(*) DESC
+    ->     LIMIT 1
+    -> );
++-----------+--------------+
+| member_id | member_name  |
++-----------+--------------+
+|       101 | Richa Sharma |
++-----------+--------------+
+1 row in set (0.00 sec)
+
+mysql> SELECT member_id, member_name
+    -> FROM Member
+    -> WHERE member_id = (
+    ->     SELECT member_id
+    ->     FROM Lib_Issue
+    ->     GROUP BY member_id
+    ->     ORDER BY COUNT(*) ASC
+    ->     LIMIT 1
+    -> );
++-----------+-------------+
+| member_id | member_name |
++-----------+-------------+
+|       108 | Anjali Rao  |
++-----------+-------------+
+1 row in set (0.00 sec)
+
+mysql> SELECT *
+    -> FROM Book
+    -> ORDER BY price DESC
+    -> LIMIT 3;
++---------+------------------+-------------+------------+-------+
+| book_no | book_name        | author      | category   | price |
++---------+------------------+-------------+------------+-------+
+|     108 | Advanced SQL     | Loni        | Database   |   800 |
+|     109 | Business Studies | Tanya       | Management |   750 |
+|     102 | Oracle PL SQL    | Scott Urman | Database   |   650 |
++---------+------------------+-------------+------------+-------+
+3 rows in set (0.00 sec)
+
+mysql> SELECT SUM(price) AS total_cost
+    -> FROM Book B
+    -> JOIN Lib_Issue I USING(book_no)
+    -> WHERE I.return_date IS NULL;
++------------+
+| total_cost |
++------------+
+|       1080 |
++------------+
+1 row in set (0.00 sec)
+
+mysql>mysql> SELECT book_no, COUNT(*) AS issue_count
+    -> FROM Lib_Issue
+    -> GROUP BY book_no
+    -> ORDER BY issue_count DESC
+    -> LIMIT 1;
++---------+-------------+
+| book_no | issue_count |
++---------+-------------+
+|     101 |           2 |
++---------+-------------+
+1 row in set (0.00 sec)
+
+mysql> SELECT COUNT(*) AS total_issued
+    -> FROM Lib_Issue I
+    -> JOIN Member M USING(member_id)
+    -> WHERE M.member_type='Lifetime';
++--------------+
+| total_issued |
++--------------+
+|            4 |
++--------------+
+1 row in set (0.00 sec)
+
+mysql> SELECT member_type, COUNT(*)
+    -> FROM Member
+    -> GROUP BY member_type;
++-------------+----------+
+| member_type | COUNT(*) |
++-------------+----------+
+| Regular     |        5 |
+| Lifetime    |        3 |
++-------------+----------+
+2 rows in set (0.00 sec)
+
+mysql> SELECT *
+    -> FROM Member
+    -> ORDER BY acc_open_date
+    -> LIMIT 5;
++-----------+--------------+-------------+---------------+-------------------+-----------------+----------------+
+| member_id | member_name  | member_type | acc_open_date | max_books_allowed | membership_fees | penalty_amount |
++-----------+--------------+-------------+---------------+-------------------+-----------------+----------------+
+|       104 | Rahul Mehta  | Regular     | 2005-07-11    |                 3 |             500 |             10 |
+|       105 | Aisha Khan   | Lifetime    | 2006-01-20    |                10 |            1000 |              0 |
+|       101 | Richa Sharma | Regular     | 2006-02-10    |                 3 |             500 |             20 |
+|       106 | Ravi Kumar   | Regular     | 2006-03-15    |                 3 |             500 |             15 |
+|       102 | Garima Sen   | Lifetime    | 2006-05-12    |                10 |            1000 |             80 |
++-----------+--------------+-------------+---------------+-------------------+-----------------+----------------+
+5 rows in set (0.00 sec)
+
+mysql> SELECT DISTINCT M.member_id, M.member_name, M.member_type
+    -> FROM Member M
+    -> JOIN Lib_Issue I USING(member_id)
+    -> WHERE I.issue_date BETWEEN '2006-12-01' AND '2006-12-31';
++-----------+--------------+-------------+
+| member_id | member_name  | member_type |
++-----------+--------------+-------------+
+|       101 | Richa Sharma | Regular     |
+|       103 | Mayuri Patil | Regular     |
+|       102 | Garima Sen   | Lifetime    |
+|       108 | Anjali Rao   | Lifetime    |
++-----------+--------------+-------------+
+4 rows in set (0.00 sec)
+
+mysql> SELECT DISTINCT M.*
+    -> FROM Member M
+    -> JOIN Lib_Issue I USING(member_id)
+    -> WHERE I.return_date IS NULL;
++-----------+-------------+-------------+---------------+-------------------+-----------------+----------------+
+| member_id | member_name | member_type | acc_open_date | max_books_allowed | membership_fees | penalty_amount |
++-----------+-------------+-------------+---------------+-------------------+-----------------+----------------+
+|       105 | Aisha Khan  | Lifetime    | 2006-01-20    |                10 |            1000 |              0 |
+|       106 | Ravi Kumar  | Regular     | 2006-03-15    |                 3 |             500 |             15 |
++-----------+-------------+-------------+---------------+-------------------+-----------------+----------------+
+2 rows in set (0.00 sec)
+
+mysql> SELECT *
+    -> FROM Member
+    -> WHERE acc_open_date = (
+    ->     SELECT acc_open_date
+    ->     FROM Member
+    ->     WHERE member_name='Garima Sen'
+    -> );
++-----------+-------------+-------------+---------------+-------------------+-----------------+----------------+
+| member_id | member_name | member_type | acc_open_date | max_books_allowed | membership_fees | penalty_amount |
++-----------+-------------+-------------+---------------+-------------------+-----------------+----------------+
+|       102 | Garima Sen  | Lifetime    | 2006-05-12    |                10 |            1000 |             80 |
++-----------+-------------+-------------+---------------+-------------------+-----------------+----------------+
+1 row in set (0.00 sec)
+
+mysql> SELECT DISTINCT M.member_id, M.member_name
+    -> FROM Member M
+    -> JOIN Lib_Issue I USING(member_id)
+    -> JOIN Book B USING(book_no)
+    -> WHERE B.author='Loni'
+    ->   AND MONTH(I.issue_date)=12;
++-----------+--------------+
+| member_id | member_name  |
++-----------+--------------+
+|       101 | Richa Sharma |
+|       102 | Garima Sen   |
++-----------+--------------+
+2 rows in set (0.00 sec)
+
+mysql> SELECT B.author, COUNT(*) AS issue_count
+    -> FROM Book B
+    -> JOIN Lib_Issue I USING(book_no)
+    -> JOIN Member M USING(member_id)
+    -> WHERE M.member_type='Lifetime'
+    -> GROUP BY B.author
+    -> ORDER BY issue_count ASC;
++-------------+-------------+
+| author      | issue_count |
++-------------+-------------+
+| Scott Urman |           1 |
+| Loni        |           1 |
+| Ravi        |           1 |
+| Tanya       |           1 |
++-------------+-------------+
+4 rows in set (0.00 sec)
+
+mysql> SELECT DISTINCT M.member_id, M.member_name
+    -> FROM Member M
+    -> JOIN Lib_Issue I USING(member_id)
+    -> JOIN Book B USING(book_no)
+    -> WHERE B.price > 300
+    ->   AND B.author='Scott Urman';
++-----------+--------------+
+| member_id | member_name  |
++-----------+--------------+
+|       102 | Garima Sen   |
+|       101 | Richa Sharma |
++-----------+--------------+
+2 rows in set (0.00 sec)
+
+mysql> SELECT M.member_id, M.member_name
+    -> FROM Member M
+    -> JOIN Lib_Issue I USING(member_id)
+    -> WHERE M.member_type='Lifetime'
+    ->   AND YEAR(M.acc_open_date)=2006
+    -> GROUP BY M.member_id, M.member_name
+    -> HAVING COUNT(*) = 1;
++-----------+-------------+
+| member_id | member_name |
++-----------+-------------+
+|       105 | Aisha Khan  |
++-----------+-------------+
+1 row in set (0.00 sec)
+
+mysql> UPDATE Member
+    -> SET penalty_amount = 100
+    -> WHERE member_name='Garima Sen';
+Query OK, 1 row affected (0.01 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+mysql>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+mysql> CREATE DATABASE LibraryDB;
+Query OK, 1 row affected (0.01 sec)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

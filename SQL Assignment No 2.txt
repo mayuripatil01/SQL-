@@ -1,0 +1,554 @@
+DDL ASIGNMENT 
+ASSIGNMENT NO 2 
+LIBRARY SYSTEM 
+
+show databases;
++--------------------+
+| Database           |
++--------------------+
+| college            |
+| cscorner           |
+| information_schema |
+| julybatch          |
+| library            |
+| mysql              |
+| performance_schema |
+| student            |
+| students           |
+| sys                |
++--------------------+
+10 rows in set (0.02 sec)
+
+mysql> use library;
+Database changed
+
+mysql> create table Member
+    -> (Member_Id int,
+    -> Member_Name varchar (30),
+    -> Member_Address varchar(50),
+    -> Acc_Open_Date  Date,
+    -> Membership_type varchar(50),
+    -> Fess_paid int,
+    -> Max_Book_Allowed int ,
+    -> Penalty_Amount Decimal(7,2));
+Query OK, 0 rows affected (0.07 sec)
+
+mysql> CREATE TABLE Books (
+    ->   Book_No INT,
+    ->   Book_Name VARCHAR(30),
+    ->   Author_name VARCHAR(30),
+    ->   Cost DECIMAL(7,2),
+    ->   Category CHAR(10)
+    -> );
+Query OK, 0 rows affected (0.03 sec)
+
+mysql> CREATE TABLE Issue (
+    ->   Lib_Issue_Id INT,
+    ->   Book_No INT,
+    ->   Member_Id INT,
+    ->   Issue_Date DATE,
+    ->   Return_Date DATE
+    -> );
+Query OK, 0 rows affected (0.03 sec)
+
+SHOW TABLES ALL MEMBER, BOOK , ISSUE
+
+mysql> desc Member;
++------------------+--------------+------+-----+---------+-------+
+| Field            | Type         | Null | Key | Default | Extra |
++------------------+--------------+------+-----+---------+-------+
+| Member_Id        | int          | YES  |     | NULL    |       |
+| Member_Name      | varchar(30)  | YES  |     | NULL    |       |
+| Member_Address   | varchar(50)  | YES  |     | NULL    |       |
+| Acc_Open_Date    | date         | YES  |     | NULL    |       |
+| Membership_type  | varchar(50)  | YES  |     | NULL    |       |
+| Fess_paid        | int          | YES  |     | NULL    |       |
+| Max_Book_Allowed | int          | YES  |     | NULL    |       |
+| Penalty_Amount   | decimal(7,2) | YES  |     | NULL    |       |
++------------------+--------------+------+-----+---------+-------+
+8 rows in set (0.01 sec)
+
+mysql> desc Books;
++-------------+--------------+------+-----+---------+-------+
+| Field       | Type         | Null | Key | Default | Extra |
++-------------+--------------+------+-----+---------+-------+
+| Book_No     | int          | YES  |     | NULL    |       |
+| Book_Name   | varchar(30)  | YES  |     | NULL    |       |
+| Author_name | varchar(30)  | YES  |     | NULL    |       |
+| Cost        | decimal(7,2) | YES  |     | NULL    |       |
+| Category    | char(10)     | YES  |     | NULL    |       |
++-------------+--------------+------+-----+---------+-------+
+5 rows in set (0.00 sec)
+
+mysql> desc Issues;
+ERROR 1146 (42S02): Table 'library.issues' doesn't exist
+mysql> desc Issue;
++--------------+------+------+-----+---------+-------+
+| Field        | Type | Null | Key | Default | Extra |
++--------------+------+------+-----+---------+-------+
+| Lib_Issue_Id | int  | YES  |     | NULL    |       |
+| Book_No      | int  | YES  |     | NULL    |       |
+| Member_Id    | int  | YES  |     | NULL    |       |
+| Issue_Date   | date | YES  |     | NULL    |       |
+| Return_Date  | date | YES  |     | NULL    |       |
++--------------+------+------+-----+---------+-------+
+5 rows in set (0.00 sec)
+
+
+mysql> Drop table Member;
+Query OK, 0 rows affected (0.02 sec)
+
+mysql> Create Table Member
+    -> ( Member_Id int primary key,
+    -> Member_Name varchar (30),
+    -> Member_Address varchar(50),
+    -> Acc_Open_Date Date,
+    -> Membership_type ENUM('Lifetime','Annual','Half Yearly','Quarterly'),
+    -> Fees_Paid int,
+    -> Max_Book_Allowed int ,
+    -> Penalty_Amount Decimal(7,2));
+Query OK, 0 rows affected (0.03 sec)
+
+mysql> desc Member;
++------------------+-----------------------------------------------------+------+-----+---------+-------+
+| Field            | Type                                                | Null | Key | Default | Extra |
++------------------+-----------------------------------------------------+------+-----+---------+-------+
+| Member_Id        | int                                                 | NO   | PRI | NULL    |       |
+| Member_Name      | varchar(30)                                         | YES  |     | NULL    |       |
+| Member_Address   | varchar(50)                                         | YES  |     | NULL    |       |
+| Acc_Open_Date    | date                                                | YES  |     | NULL    |       |
+| Membership_type  | enum('Lifetime','Annual','Half Yearly','Quarterly') | YES  |     | NULL    |       |
+| Fees_Paid        | int                                                 | YES  |     | NULL    |       |
+| Max_Book_Allowed | int                                                 | YES  |     | NULL    |       |
+| Penalty_Amount   | decimal(7,2)                                        | YES  |     | NULL    |       |
++------------------+-----------------------------------------------------+------+-----+---------+-------+
+8 rows in set (0.00 sec)
+
+
+mysql> ALTER Table Member MODIFY Member_Name VARCHAR(30);
+Query OK, 0 rows affected (0.01 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> ALTER TABLE Issue ADD COLUMN Reference CHAR(30);
+Query OK, 0 rows affected (0.02 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> ALTER Table Issue DROP COLUMN Reference;
+Query OK, 0 rows affected (0.02 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> Rename table Issue to Lib_Issue;
+Query OK, 0 rows affected (0.01 sec)
+
+mysql> insert into Member values
+    -> (1,'Richa Sharma','Pune','2005-12-10','Lifetime',25000,5,50),
+    -> (2,'Garima Sen', 'Pune',Curdate(),'Annual',1000,3,Null);
+Query OK, 2 rows affected (0.01 sec)
+Records: 2  Duplicates: 0  Warnings: 0
+
+mysql> select * from Member;
++-----------+--------------+----------------+---------------+-----------------+-----------+------------------+----------------+
+| Member_Id | Member_Name  | Member_Address | Acc_Open_Date | Membership_type | Fees_Paid | Max_Book_Allowed | Penalty_Amount |
++-----------+--------------+----------------+---------------+-----------------+-----------+------------------+----------------+
+|         1 | Richa Sharma | Pune           | 2005-12-10    | Lifetime        |     25000 |                5 |          50.00 |
+|         2 | Garima Sen   | Pune           | 2025-10-25    | Annual          |      1000 |                3 |           NULL |
++-----------+--------------+----------------+---------------+-----------------+-----------+------------------+----------------+
+2 rows in set (0.00 sec)
+
+mysql> INSERT INTO Member VALUES
+    -> (3, 'Amit Verma', 'Mumbai', '2006-02-15', 'Half Yearly', 800, 4, 20),
+    -> (4, 'Neha Joshi', 'Delhi', '2006-04-25', 'Quarterly', 500, 2, 10),
+    -> (5, 'Rohit Patil', 'Nashik', '2007-01-10', 'Annual', 1000, 3, 0),
+    -> (6, 'Priya Nair', 'Goa', '2008-03-20', 'Lifetime', 20000, 6, 100),
+    -> (7, 'Suresh Mehta', 'Pune', '2009-05-15', 'Half Yearly', 1200, 4, 30);
+Query OK, 5 rows affected (0.00 sec)
+Records: 5  Duplicates: 0  Warnings: 0
+
+mysql> select * from Member;
++-----------+--------------+----------------+---------------+-----------------+-----------+------------------+----------------+
+| Member_Id | Member_Name  | Member_Address | Acc_Open_Date | Membership_type | Fees_Paid | Max_Book_Allowed | Penalty_Amount |
++-----------+--------------+----------------+---------------+-----------------+-----------+------------------+----------------+
+|         1 | Richa Sharma | Pune           | 2005-12-10    | Lifetime        |     25000 |                5 |          50.00 |
+|         2 | Garima Sen   | Pune           | 2025-10-25    | Annual          |      1000 |                3 |           NULL |
+|         3 | Amit Verma   | Mumbai         | 2006-02-15    | Half Yearly     |       800 |                4 |          20.00 |
+|         4 | Neha Joshi   | Delhi          | 2006-04-25    | Quarterly       |       500 |                2 |          10.00 |
+|         5 | Rohit Patil  | Nashik         | 2007-01-10    | Annual          |      1000 |                3 |           0.00 |
+|         6 | Priya Nair   | Goa            | 2008-03-20    | Lifetime        |     20000 |                6 |         100.00 |
+|         7 | Suresh Mehta | Pune           | 2009-05-15    | Half Yearly     |      1200 |                4 |          30.00 |
++-----------+--------------+----------------+---------------+-----------------+-----------+------------------+----------------+
+7 rows in set (0.00 sec)
+
+mysql> AlTER Table Member modify Member_Name varchar(20);
+Query OK, 7 rows affected (0.04 sec)
+Records: 7  Duplicates: 0  Warnings: 0
+
+mysql> INSERT INTO Member VALUES (8, 'Test User', 'Pune', Curdate(), 'Annual', 1000, 110, NULL);
+Query OK, 1 row affected (0.01 sec)
+
+mysql> CREATE TABLE Member101 AS SELECT * FROM Member;
+Query OK, 8 rows affected (0.03 sec)
+Records: 8  Duplicates: 0  Warnings: 0
+
+
+
+
+mysql> drop table Books;
+Query OK, 0 rows affected (0.01 sec)
+
+mysql> CREATE Table Books
+    -> ( Book_No INT PRIMARY KEY,
+    ->   Book_Name VARCHAR(30) NOT NULL,
+    ->   Author_name VARCHAR(30),
+    ->   Cost DECIMAL(7,2),
+    ->   Category ENUM('System','Fiction','Database','RDBMS','Others'));
+Query OK, 0 rows affected (0.02 sec)
+
+ysql> -- 17. Insert records into Books
+mysql> INSERT INTO Books VALUES
+    -> (101, 'Let us C', 'Denis Ritchie', 450, 'System'),
+    -> (102, 'Oracle - Complete Ref', 'Loni', 550, 'Database'),
+    -> (103, 'Mastering SQL', 'Loni', 250, 'Database'),
+    -> (104, 'PL SQL - Ref', 'Scott Urman', 750, 'Database');
+Query OK, 4 rows affected (0.01 sec)
+Records: 4  Duplicates: 0  Warnings: 0
+
+mysql> -- 18. Insert more Books
+mysql> INSERT INTO Books VALUES
+    -> (105, 'Database Concepts', 'Date', 600, 'RDBMS'),
+    -> (106, 'C Programming', 'E Balagurusamy', 500, 'System'),
+    -> (107, 'Fictional Tales', 'John Doe', 300, 'Fiction');
+Query OK, 3 rows affected (0.01 sec)
+Records: 3  Duplicates: 0  Warnings: 0
+
+mysql> -- 19. View data
+mysql> SELECT * FROM Member;
++-----------+--------------+----------------+---------------+-----------------+-----------+------------------+----------------+
+| Member_Id | Member_Name  | Member_Address | Acc_Open_Date | Membership_type | Fees_Paid | Max_Book_Allowed | Penalty_Amount |
++-----------+--------------+----------------+---------------+-----------------+-----------+------------------+----------------+
+|         1 | Richa Sharma | Pune           | 2005-12-10    | Lifetime        |     25000 |                5 |          50.00 |
+|         2 | Garima Sen   | Pune           | 2025-10-25    | Annual          |      1000 |                3 |           NULL |
+|         3 | Amit Verma   | Mumbai         | 2006-02-15    | Half Yearly     |       800 |                4 |          20.00 |
+|         4 | Neha Joshi   | Delhi          | 2006-04-25    | Quarterly       |       500 |                2 |          10.00 |
+|         5 | Rohit Patil  | Nashik         | 2007-01-10    | Annual          |      1000 |                3 |           0.00 |
+|         6 | Priya Nair   | Goa            | 2008-03-20    | Lifetime        |     20000 |                6 |         100.00 |
+|         7 | Suresh Mehta | Pune           | 2009-05-15    | Half Yearly     |      1200 |                4 |          30.00 |
+|         8 | Test User    | Pune           | 2025-10-25    | Annual          |      1000 |              110 |           NULL |
++-----------+--------------+----------------+---------------+-----------------+-----------+------------------+----------------+
+8 rows in set (0.00 sec)
+
+mysql> select * from Books;
++---------+-----------------------+----------------+--------+----------+
+| Book_No | Book_Name             | Author_name    | Cost   | Category |
++---------+-----------------------+----------------+--------+----------+
+|     101 | Let us C              | Denis Ritchie  | 450.00 | System   |
+|     102 | Oracle - Complete Ref | Loni           | 550.00 | Database |
+|     103 | Mastering SQL         | Loni           | 250.00 | Database |
+|     104 | PL SQL - Ref          | Scott Urman    | 750.00 | Database |
+|     105 | Database Concepts     | Date           | 600.00 | RDBMS    |
+|     106 | C Programming         | E Balagurusamy | 500.00 | System   |
+|     107 | Fictional Tales       | John Doe       | 300.00 | Fiction  |
++---------+-----------------------+----------------+--------+----------+
+7 rows in set (0.00 sec)
+
+ SELECT * FROM Lib_Issue;
+Empty set (0.00 sec)
+
+mysql> DESC LIB_ISSUE;
++--------------+------+------+-----+---------+-------+
+| Field        | Type | Null | Key | Default | Extra |
++--------------+------+------+-----+---------+-------+
+| Lib_Issue_Id | int  | YES  |     | NULL    |       |
+| Book_No      | int  | YES  |     | NULL    |       |
+| Member_Id    | int  | YES  |     | NULL    |       |
+| Issue_Date   | date | YES  |     | NULL    |       |
+| Return_Date  | date | YES  |     | NULL    |       |
++--------------+------+------+-----+---------+-------+
+5 rows in set (0.00 sec)
+
+mysql>
+INSERT INTO Books VALUES (108, 'National Geographic', 'Adis Scott', 1000, 'Others');
+Query OK, 1 row affected (0.01 sec)
+
+mysql> RENAME TABLE Lib_Issue TO Issue;
+Query OK, 0 rows affected (0.02 sec)
+
+mysql> Drop table Issue;
+Query OK, 0 rows affected (0.01 sec)
+
+mysql> -- 23. Recreate Issue with constraints
+mysql> CREATE TABLE Issue (
+    ->   Lib_Issue_Id INT PRIMARY KEY,
+    ->   Book_No INT,
+    ->   Member_Id INT,
+    ->   Issue_Date DATE,
+    ->   Return_Date DATE,
+    ->   FOREIGN KEY (Book_No) REFERENCES Books(Book_No),
+    ->   FOREIGN KEY (Member_Id) REFERENCES Member(Member_Id)
+    -> );
+Query OK, 0 rows affected (0.05 sec)
+
+mysql> -- 24. Insert Issue data
+mysql> INSERT INTO Issue VALUES
+    -> (7001, 101, 1, '2006-12-10', NULL),
+    -> (7002, 102, 2, '2006-12-25', NULL),
+    -> (7003, 104, 1, '2007-01-15', NULL),
+    -> (7004, 101, 1, '2007-07-04', NULL),
+    -> (7005, 104, 2, '2007-11-15', NULL),
+    -> (7006, 101, 3, '2006-02-18', NULL);
+Query OK, 6 rows affected (0.01 sec)
+Records: 6  Duplicates: 0  Warnings: 0
+
+ysql> INSERT INTO Issue VALUES (7007, 101, 2, '2007-12-01', NULL);
+Query OK, 1 row affected (0.04 sec)
+
+mysql> -- 27. Enable constraints
+mysql> ALTER TABLE Issue
+    -> ADD CONSTRAINT fk_book FOREIGN KEY (Book_No) REFERENCES Books(Book_No),
+    -> ADD CONSTRAINT fk_member FOREIGN KEY (Member_Id) REFERENCES Member(Member_Id);
+Query OK, 7 rows affected (0.11 sec)
+Records: 7  Duplicates: 0  Warnings: 0
+
+mysql> -- 28. Delete invalid record and re-enable
+mysql> DELETE FROM Issue WHERE Member_Id = 999;
+Query OK, 0 rows affected (0.00 sec)
+DELETE FROM Issue WHERE Member_Id = 999;
+Query OK, 0 rows affected (0.00 sec)
+
+
+
+mysql> desc Member;
++------------------+-----------------------------------------------------+------+-----+---------+-------+
+| Field            | Type                                                | Null | Key | Default | Extra |
++------------------+-----------------------------------------------------+------+-----+---------+-------+
+| Member_Id        | int                                                 | NO   | PRI | NULL    |       |
+| Member_Name      | varchar(20)                                         | YES  |     | NULL    |       |
+| Member_Address   | varchar(50)                                         | YES  |     | NULL    |       |
+| Acc_Open_Date    | date                                                | YES  |     | NULL    |       |
+| Membership_type  | enum('Lifetime','Annual','Half Yearly','Quarterly') | YES  |     | NULL    |       |
+| Fees_Paid        | int                                                 | YES  |     | NULL    |       |
+| Max_Book_Allowed | int                                                 | YES  |     | NULL    |       |
+| Penalty_Amount   | decimal(7,2)                                        | YES  |     | NULL    |       |
++------------------+-----------------------------------------------------+------+-----+---------+-------+
+8 rows in set (0.00 sec)
+
+mysql> desc Books;
++-------------+------------------------------------------------------+------+-----+---------+-------+
+| Field       | Type                                                 | Null | Key | Default | Extra |
++-------------+------------------------------------------------------+------+-----+---------+-------+
+| Book_No     | int                                                  | NO   | PRI | NULL    |       |
+| Book_Name   | varchar(30)                                          | NO   |     | NULL    |       |
+| Author_name | varchar(30)                                          | YES  |     | NULL    |       |
+| Cost        | decimal(7,2)                                         | YES  |     | NULL    |       |
+| Category    | enum('System','Fiction','Database','RDBMS','Others') | YES  |     | NULL    |       |
++-------------+------------------------------------------------------+------+-----+---------+-------+
+5 rows in set (0.00 sec)
+
+mysql> Desc Issue;
++--------------+------+------+-----+---------+-------+
+| Field        | Type | Null | Key | Default | Extra |
++--------------+------+------+-----+---------+-------+
+| Lib_Issue_Id | int  | NO   | PRI | NULL    |       |
+| Book_No      | int  | YES  | MUL | NULL    |       |
+| Member_Id    | int  | YES  | MUL | NULL    |       |
+| Issue_Date   | date | YES  |     | NULL    |       |
+| Return_Date  | date | YES  |     | NULL    |       |
++--------------+------+------+-----+---------+-------+
+5 rows in set (0.00 sec)
+
+mysql>
+mysql> select * from Member;
++-----------+--------------+----------------+---------------+-----------------+-----------+------------------+----------------+
+| Member_Id | Member_Name  | Member_Address | Acc_Open_Date | Membership_type | Fees_Paid | Max_Book_Allowed | Penalty_Amount |
++-----------+--------------+----------------+---------------+-----------------+-----------+------------------+----------------+
+|         1 | Richa Sharma | Pune           | 2005-12-10    | Lifetime        |     25000 |                5 |          50.00 |
+|         2 | Garima Sen   | Pune           | 2025-10-25    | Annual          |      1000 |                3 |           NULL |
+|         3 | Amit Verma   | Mumbai         | 2006-02-15    | Half Yearly     |       800 |                4 |          20.00 |
+|         4 | Neha Joshi   | Delhi          | 2006-04-25    | Quarterly       |       500 |                2 |          10.00 |
+|         5 | Rohit Patil  | Nashik         | 2007-01-10    | Annual          |      1000 |                3 |           0.00 |
+|         6 | Priya Nair   | Goa            | 2008-03-20    | Lifetime        |     20000 |                6 |         100.00 |
+|         7 | Suresh Mehta | Pune           | 2009-05-15    | Half Yearly     |      1200 |                4 |          30.00 |
+|         8 | Test User    | Pune           | 2025-10-25    | Annual          |      1000 |              110 |           NULL |
++-----------+--------------+----------------+---------------+-----------------+-----------+------------------+----------------+
+8 rows in set (0.00 sec)
+
+mysql> select * from Books;
++---------+-----------------------+----------------+---------+----------+
+| Book_No | Book_Name             | Author_name    | Cost    | Category |
++---------+-----------------------+----------------+---------+----------+
+|     101 | Let us C              | Denis Ritchie  |  450.00 | System   |
+|     102 | Oracle - Complete Ref | Loni           |  550.00 | Database |
+|     103 | Mastering SQL         | Loni           |  250.00 | Database |
+|     104 | PL SQL - Ref          | Scott Urman    |  750.00 | Database |
+|     105 | Database Concepts     | Date           |  600.00 | RDBMS    |
+|     106 | C Programming         | E Balagurusamy |  500.00 | System   |
+|     107 | Fictional Tales       | John Doe       |  300.00 | Fiction  |
+|     108 | National Geographic   | Adis Scott     | 1000.00 | Others   |
++---------+-----------------------+----------------+---------+----------+
+8 rows in set (0.00 sec)
+
+mysql> select * from Issue;
++--------------+---------+-----------+------------+-------------+
+| Lib_Issue_Id | Book_No | Member_Id | Issue_Date | Return_Date |
++--------------+---------+-----------+------------+-------------+
+|         7001 |     101 |         1 | 2006-12-10 | NULL        |
+|         7002 |     102 |         2 | 2006-12-25 | NULL        |
+|         7003 |     104 |         1 | 2007-01-15 | NULL        |
+|         7004 |     101 |         1 | 2007-07-04 | NULL        |
+|         7005 |     104 |         2 | 2007-11-15 | NULL        |
+|         7006 |     101 |         3 | 2006-02-18 | NULL        |
+|         7007 |     101 |         2 | 2007-12-01 | NULL        |
++--------------+---------+-----------+------------+-------------+
+7 rows in set (0.00 sec)
+
+mysql>mysql> UPDATE Issue
+    -> SET Return_Date = DATE_ADD(Issue_Date, INTERVAL 15 DAY)
+    -> WHERE Lib_Issue_Id IN (7004,7005);
+Query OK, 2 rows affected (0.01 sec)
+Rows matched: 2  Changed: 2  Warnings: 0
+
+mysql> DELETE FROM Issue
+    -> WHERE Member_Id = 1 AND Issue_Date < '2006-12-10';
+Query OK, 0 rows affected (0.00 sec)
+
+
+ 33. Delete books not in RDBMS/Database
+DELETE FROM Books WHERE Category NOT IN ('RDBMS','Database');
+
+-- 34. Drop Member
+DROP TABLE Member;
+
+-- 35. Drop Books
+DROP TABLE Books;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
